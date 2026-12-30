@@ -1,7 +1,7 @@
 {
   "name": "Kar Zirvesi Matematik 3D — 1. Dönem 2. Yazılı Kampı",
   "short_name": "Kar Zirvesi 3D",
-  "description": "5, 6, 7. Sınıf Maarif Modeli ve 8. Sınıf Mevcut Müfredat 1. Dönem 2. Ortak Yazılı için 3D kış aksiyon matematik oyunu ve görselli konu çalışma uygulaması. Hazırlayan: Yıldıray Hoca.",
+  "description": "Ortaokul (5–7 Maarif, 8 LGS) ve Lise (9–11 Maarif, 12 YKS/AYT) 1. Dönem 2. Ortak Yazılı için 3D kış aksiyon matematik oyunu ve görselli konu çalışma uygulaması. Hazırlayan: Yıldıray Hoca.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

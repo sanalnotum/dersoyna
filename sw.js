@@ -1,7 +1,7 @@
 /**
  * Kar Zirvesi Matematik 3D — Çevrimdışı (Offline-First) Service Worker (v2)
  */
-const CACHE_NAME = 'kar-zirvesi-3d-v2.1.0';
+const CACHE_NAME = 'kar-zirvesi-3d-v3.0.0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -15,6 +15,10 @@ const PRECACHE_ASSETS = [
   './js/data/grade6.js',
   './js/data/grade7.js',
   './js/data/grade8.js',
+  './js/data/grade9.js',
+  './js/data/grade10.js',
+  './js/data/grade11.js',
+  './js/data/grade12.js',
   './js/audio.js',
   './js/game3d.js',
   './js/app.js',

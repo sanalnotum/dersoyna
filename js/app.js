@@ -11,6 +11,8 @@
   const STORAGE_KEY = 'kar_zirvesi_3d_progress_v2';
   const GUIDE_SEEN_KEY = 'kar_zirvesi_3d_guide_seen_v2';
 
+  const LEVEL_KEY = 'kar_zirvesi_3d_level_v3';
+
   const SCENARIO_ICONS = {
     ski: '⛷️',
     sled: '🛷',
@@ -18,8 +20,17 @@
     climb: '🧗'
   };
 
+  function loadLevel() {
+    try {
+      const v = localStorage.getItem(LEVEL_KEY);
+      if (v === 'middle' || v === 'high') return v;
+    } catch (e) {}
+    return 'middle';
+  }
+
   const state = {
     currentView: 'home',
+    activeLevel: loadLevel(),
     selectedGrade: null,
     selectedTopicIds: new Set(),
     studyIndex: 0,
@@ -96,9 +107,25 @@
   }
 
   // ============================================================
-  // 1. ANA SAYFA (SINIF SEÇİMİ)
+  // 1. ANA SAYFA (KADEME & SINIF SEÇİMİ — ORTAOKUL 5-8 / LİSE 9-12)
   // ============================================================
+  function setActiveLevel(lvl) {
+    state.activeLevel = lvl === 'high' ? 'high' : 'middle';
+    try { localStorage.setItem(LEVEL_KEY, state.activeLevel); } catch (e) {}
+    renderHome();
+  }
+
   function renderHome() {
+    const tabMid = $('tab-level-middle');
+    const tabHigh = $('tab-level-high');
+    if (tabMid && tabHigh) {
+      const isHigh = state.activeLevel === 'high';
+      tabMid.classList.toggle('active', !isHigh);
+      tabMid.setAttribute('aria-selected', String(!isHigh));
+      tabHigh.classList.toggle('active', isHigh);
+      tabHigh.setAttribute('aria-selected', String(isHigh));
+    }
+
     const grid = $('grade-grid');
     grid.innerHTML = '';
 
@@ -106,11 +133,18 @@
       5: { grad: 'linear-gradient(145deg, #0ea5e9 0%, #0369a1 100%)', edge: '#075985', short: 'Maarif Modeli' },
       6: { grad: 'linear-gradient(145deg, #10b981 0%, #047857 100%)', edge: '#065f46', short: 'Maarif Modeli' },
       7: { grad: 'linear-gradient(145deg, #f59e0b 0%, #c2410c 100%)', edge: '#9a3412', short: 'Maarif Modeli' },
-      8: { grad: 'linear-gradient(145deg, #f43f5e 0%, #be123c 100%)', edge: '#881337', short: 'LGS Müfredatı' }
+      8: { grad: 'linear-gradient(145deg, #f43f5e 0%, #be123c 100%)', edge: '#881337', short: 'LGS Müfredatı' },
+      9: { grad: 'linear-gradient(145deg, #6366f1 0%, #3730a3 100%)', edge: '#312e81', short: 'Maarif · Ortak' },
+      10: { grad: 'linear-gradient(145deg, #14b8a6 0%, #0f766e 100%)', edge: '#115e59', short: 'Maarif Modeli' },
+      11: { grad: 'linear-gradient(145deg, #f97316 0%, #c2410c 100%)', edge: '#9a3412', short: 'Maarif Modeli' },
+      12: { grad: 'linear-gradient(145deg, #ec4899 0%, #9d174d 100%)', edge: '#831843', short: 'YKS / AYT' }
     };
 
-    [5, 6, 7, 8].forEach((g) => {
+    const gradesToShow = state.activeLevel === 'high' ? [9, 10, 11, 12] : [5, 6, 7, 8];
+
+    gradesToShow.forEach((g) => {
       const data = KZ.Curriculum[g];
+      if (!data) return;
       const theme = GRADE_THEMES[g];
       const qCount = data.topics.reduce((acc, t) => acc + t.questions.length, 0);
       const best = state.progress.gradeBest[g] || 0;
@@ -143,12 +177,13 @@
       const acc = Math.round((state.progress.totalCorrect / state.progress.totalSolved) * 100);
       statsEl.textContent = `🏅 Çözülen: ${state.progress.totalSolved} Soru (%${acc} Başarı) · Rekor: ${state.progress.bestScore}`;
     } else {
-      statsEl.textContent = '160 Yazılı Sorusu · 60 Çözümlü Örnek';
+      statsEl.textContent = '320 Yazılı Sorusu · 120 Çözümlü Örnek';
     }
   }
 
   function selectGrade(g) {
     state.selectedGrade = g;
+    state.activeLevel = g >= 9 ? 'high' : 'middle';
     const data = KZ.Curriculum[g];
     state.selectedTopicIds = new Set(data.topics.map((t) => t.id));
     renderTopics();
@@ -749,8 +784,14 @@
     window.addEventListener('pointerdown', unlockOnce, { passive: true });
     window.addEventListener('keydown', unlockOnce, { passive: true });
 
-    // Üst bar butonları
+    // Üst bar ve kademe sekme butonları
     $('btn-brand-home').addEventListener('click', () => { KZ.Audio.sfx.click(); renderHome(); showView('home'); });
+    if ($('tab-level-middle')) {
+      $('tab-level-middle').addEventListener('click', () => { KZ.Audio.unlock(); KZ.Audio.sfx.click(); setActiveLevel('middle'); });
+    }
+    if ($('tab-level-high')) {
+      $('tab-level-high').addEventListener('click', () => { KZ.Audio.unlock(); KZ.Audio.sfx.click(); setActiveLevel('high'); });
+    }
     $('btn-open-guide').addEventListener('click', () => { KZ.Audio.sfx.click(); openGuideModal(); });
     $('btn-full-guide-inline').addEventListener('click', () => { KZ.Audio.sfx.click(); openGuideModal(); });
     $('btn-close-guide-x').addEventListener('click', closeGuideModal);

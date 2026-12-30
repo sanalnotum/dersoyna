@@ -27,13 +27,16 @@ window.KarZirvesi.MathFmt = (function () {
     if (raw == null) return '';
     let s = escapeHtml(raw);
 
-    // İç içe üs, indis, devirli, kök ve kesir ifadelerini en içten dışa doğru çöz
+    // İç içe üs, indis, devirli, kök (kare/n. derece) ve kesir ifadelerini en içten dışa doğru çöz
     let guard = 0;
-    while ((s.includes('\\frac{') || s.includes('\\sqrt{') || s.includes('\\ov{') || s.includes('^{') || s.includes('_{')) && guard++ < 35) {
+    while ((s.includes('\\frac{') || s.includes('\\sqrt{') || s.includes('\\sqrt[') || s.includes('\\ov{') || s.includes('^{') || s.includes('_{')) && guard++ < 40) {
       const prev = s;
       s = s.replace(/\^\{([^{}]*)\}/g, (_, sup) => `<sup class="m-sup">${sup}</sup>`);
       s = s.replace(/_\{([^{}]*)\}/g, (_, sub) => `<sub class="m-sub">${sub}</sub>`);
       s = s.replace(/\\ov\{([^{}]*)\}/g, (_, d) => `<span class="m-ov">${d}</span>`);
+      s = s.replace(/\\sqrt\[([^\]]+)\]\{([^{}]*)\}/g, (_, deg, inner) =>
+        `<span class="m-sqrt"><sup class="m-rad-deg">${deg}</sup><span class="m-rad-sign">√</span><span class="m-radicand">${inner}</span></span>`
+      );
       s = s.replace(/\\sqrt\{([^{}]*)\}/g, (_, inner) =>
         `<span class="m-sqrt"><span class="m-rad-sign">√</span><span class="m-radicand">${inner}</span></span>`
       );

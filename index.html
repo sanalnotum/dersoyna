@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0284c7">
-  <meta name="description" content="5, 6, 7. Sınıf Türkiye Yüzyılı Maarif Modeli ve 8. Sınıf Mevcut Müfredat 1. Dönem 2. Ortak Yazılı için 3D Kış Aksiyon Matematik Oyunu ve Görselli Çalışma Uygulaması. Hazırlayan: Yıldıray Hoca.">
+  <meta name="description" content="Ortaokul (5–6–7 Maarif, 8 LGS) ve Lise (9–10–11 Maarif, 12 YKS/AYT) 1. Dönem 2. Ortak Yazılı için 3D Kış Aksiyon Matematik Oyunu ve Görselli Çalışma Uygulaması. Hazırlayan: Yıldıray Hoca.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kar Zirvesi 3D">
 
-  <title>Kar Zirvesi 3D · Ortaokul Matematik 1. Dönem 2. Yazılı Kampı</title>
+  <title>Kar Zirvesi 3D · Ortaokul &amp; Lise Matematik 1. Dönem 2. Yazılı Kampı</title>
 
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
@@ -26,7 +26,7 @@
       <img src="./icons/icon-192.png" alt="Kar Zirvesi 3D Logo" class="brand-logo">
       <div class="brand-text">
         <span class="brand-title">Kar Zirvesi 3D</span>
-        <span class="brand-sub">1. Dönem 2. Yazılı Matematik</span>
+        <span class="brand-sub">5–12. Sınıf · 1. Dönem 2. Yazılı</span>
       </div>
     </button>
 
@@ -56,24 +56,43 @@
         <div class="hero-banner">
           <img src="./icons/icon-512.png" alt="Kar Zirvesi 3D Amblemi" class="hero-emblem">
           <div class="hero-copy">
-            <span class="hero-eyebrow">❄️ 2026–2027 · 1. DÖNEM 2. ORTAK YAZILI</span>
+            <span class="hero-eyebrow">❄️ 2026–2027 · ORTAOKUL &amp; LİSE 2. ORTAK YAZILI</span>
             <h1 id="home-heading">Kar Zirvesi Matematik 3D</h1>
             <p class="hero-lead">
-              <strong>5–6–7. Sınıf Maarif Modeli</strong> &amp; <strong>8. Sınıf LGS</strong> konularıyla hem şekilli çalış hem 3D kış yarışında zirveye çık!
+              <strong>5–7 &amp; 9–11. Sınıf Maarif Modeli</strong> · <strong>8. Sınıf LGS &amp; 12. Sınıf AYT</strong> konularıyla hem şekilli çalış hem 3D kış yarışında zirveye çık!
             </p>
             <div class="hero-meta-row">
               <span class="meta-chip">⛷️ 4 Kış Oyunu</span>
-              <span class="meta-chip">📐 60 Çözümlü Örnek</span>
+              <span class="meta-chip">📐 120 Çözümlü Örnek</span>
+              <span class="meta-chip">📝 320 Soru</span>
               <span class="meta-chip">📴 İnternetsiz</span>
             </div>
           </div>
         </div>
 
-        <!-- Sınıf Seçimi (Mobilde İlk Ekranda Hemen Görünür 2x2 Renkli 3D Butonlar!) -->
+        <!-- Kademe Seçici (Ortaokul 5–8 | Lise 9–12) -->
         <div class="section-heading-row">
-          <h2>🎯 Sınıfını Seç ve Başla</h2>
+          <h2>🎯 Kademe ve Sınıfını Seç</h2>
           <span id="home-stats-summary" class="stats-mini"></span>
         </div>
+
+        <div class="level-switcher" role="tablist" aria-label="Okul Kademesi Seçimi">
+          <button id="tab-level-middle" class="level-tab active" data-level="middle" role="tab" aria-selected="true" type="button">
+            <span class="level-tab-ico">🏫</span>
+            <span class="level-tab-text">
+              <strong>Ortaokul</strong>
+              <small>5–8. Sınıf</small>
+            </span>
+          </button>
+          <button id="tab-level-high" class="level-tab" data-level="high" role="tab" aria-selected="false" type="button">
+            <span class="level-tab-ico">🎓</span>
+            <span class="level-tab-text">
+              <strong>Lise</strong>
+              <small>9–12. Sınıf</small>
+            </span>
+          </button>
+        </div>
+
         <div id="grade-grid" class="grade-grid"></div>
 
         <!-- Mobilde Tek Dokunuşluk Hızlı Erişim Butonları -->
@@ -364,7 +383,7 @@
         <img src="./icons/icon-192.png" alt="Logo" class="guide-modal-logo">
         <div>
           <h2 id="guide-modal-title">Kar Zirvesi 3D · Kullanım Kılavuzu</h2>
-          <p class="guide-modal-sub">Ortaokul 5-6-7-8. Sınıf Matematik · 1. Dönem 2. Ortak Yazılı</p>
+          <p class="guide-modal-sub">Ortaokul (5–8) &amp; Lise (9–12) Matematik · 1. Dönem 2. Ortak Yazılı</p>
         </div>
         <button id="btn-close-guide-x" class="close-x" type="button" aria-label="Kapat">✕</button>
       </div>
@@ -374,19 +393,19 @@
           <h3>🎯 Bu Uygulama Ne İşe Yarar?</h3>
           <p>
             MEB 2026–2027 <strong>1. Dönem 2. Ortak Yazılı</strong> konu-soru dağılımına tam uyumlu olarak hazırlanmıştır.
-            <strong>5, 6 ve 7. sınıflar</strong> güncel <em>Türkiye Yüzyılı Maarif Modeli</em> öğrenme çıktılarını,
-            <strong>8. sınıflar</strong> ise <em>Mevcut Müfredat (LGS)</em> kazanımlarını kapsar.
+            <strong>5, 6, 7, 9, 10 ve 11. sınıflar</strong> güncel <em>Türkiye Yüzyılı Maarif Modeli</em> öğrenme çıktılarını,
+            <strong>8. sınıf (LGS)</strong> ve <strong>12. sınıf (YKS/AYT)</strong> ise <em>Mevcut Müfredat</em> kazanımlarını kapsar.
           </p>
         </div>
 
         <div class="guide-section">
           <h3>🗺️ Nasıl Kullanılır?</h3>
           <ol class="guide-list">
-            <li><strong>Sınıfını Seç:</strong> Ana sayfadan 5, 6, 7 veya 8. sınıf kartına tıkla.</li>
+            <li><strong>Kademe ve Sınıfını Seç:</strong> Ana sayfadan <em>Ortaokul (5–8)</em> veya <em>Lise (9–12)</em> sekmesini seçip sınıf kartına dokun.</li>
             <li><strong>Konularını İşaretle:</strong> Tek bir konuya odaklanabilir veya tüm yazılı konularını birlikte seçebilirsin.</li>
-            <li><strong>Şekilli Çalışma Ekranı:</strong> Her konunun MEB kazanımlarını, formüllerini, <em>Sık Yapılan Hatalar</em> uyarısını, yakınlaştırılabilir SVG şekillerini ve 3’er adım adım çözümlü yazılı örneğini incele.</li>
+            <li><strong>Şekilli Çalışma Ekranı:</strong> Her konunun MEB kazanımlarını, formüllerini, <em>Sık Yapılan Hatalar</em> uyarısını, yakınlaştırılabilir SVG grafik/şekillerini ve 3’er adım adım çözümlü yazılı örneğini incele.</li>
             <li><strong>3D Kış Aksiyon Oyunu:</strong> Kayak Slalom, Buzul Kızak, Kartopu Savaşı veya Zirve Dağ Tırmanışı senaryosunu ve 4 kış tarzından (<em>Buz Şimşeği, Kızıl Zirve, Kutup Kaşifi, Zümrüt Fırtına</em>) dilediğini seç.</li>
-            <li><strong>Altın Soru Kapıları:</strong> Parkurda karşına çıkan altın kapılardan geçtiğinde seçtiğin konulardan şekilli yazılı soruları açılır. Doğru bildiğinde <strong>Turbo Hız, Buz Kalkanı ve Kombo Puan</strong> kazanırsın!</li>
+            <li><strong>Altın Soru Kapıları:</strong> Parkurda karşına çıkan altın kapılardan geçtiğinde seçtiğin konulardan şekilli ve yeni nesil yazılı soruları açılır. Doğru bildiğinde <strong>Turbo Hız, Buz Kalkanı ve Kombo Puan</strong> kazanırsın!</li>
           </ol>
         </div>
 
@@ -395,7 +414,7 @@
           <ul class="guide-list">
             <li><strong>Bilgisayar:</strong> <code>←</code> / <code>→</code> (veya <code>A</code> / <code>D</code>) ile şerit değiştir, <code>Boşluk</code> / <code>↑</code> / <code>W</code> ile zıpla veya kartopu at, <code>ESC</code> ile duraklat.</li>
             <li><strong>Telefon &amp; Tablet:</strong> Dikey veya yatay ekranda kaydır ya da dokunmatik yön/aksiyon tuşlarını kullan; sağ üstteki <strong>Dur</strong> ve <strong>Çık</strong> butonlarıyla her an mola verip ana sayfaya dönebilirsin.</li>
-            <li><strong>Şekilleri Büyütme:</strong> Ders notlarındaki veya sorulardaki herhangi bir şekle dokunarak tam ekran yakından inceleyebilirsin.</li>
+            <li><strong>Şekilleri Büyütme:</strong> Ders notlarındaki veya sorulardaki herhangi bir şekil ya da grafiğe dokunarak tam ekran yakından inceleyebilirsin.</li>
           </ul>
         </div>
 
@@ -404,13 +423,13 @@
           <ul class="guide-list">
             <li><strong>Android (Chrome):</strong> Sağ üstten <em>⋮ Menü → Ana ekrana ekle / Uygulamayı yükle</em> (veya üst bardaki <strong>Yükle</strong> butonu).</li>
             <li><strong>iPhone / iPad (Safari):</strong> Alt bardaki <em>Paylaş (⬆) → Ana Ekrana Ekle</em>.</li>
-            <li>Bir kez açıldıktan sonra tüm 3D grafikler, müzikler ve 160 soru <strong>internetsiz</strong> çalışır!</li>
+            <li>Bir kez açıldıktan sonra tüm 3D grafikler, müzikler, 40 konu özeti, 120 çözümlü örnek ve 320 soru <strong>internetsiz</strong> çalışır!</li>
           </ul>
         </div>
 
         <div class="guide-author-box">
           <div class="guide-author-title">🏅 Hazırlayan: Yıldıray Hoca</div>
-          <p>Matematik öğrenmeyi eğlenceli, görsel ve akıcı hâle getirmek için sevgiyle hazırlandı. 1. Dönem 2. Ortak Yazılıda tüm öğrencilerimize üstün başarılar!</p>
+          <p>Matematik öğrenmeyi eğlenceli, görsel ve akıcı hâle getirmek için sevgiyle hazırlandı. 1. Dönem 2. Ortak Yazılıda tüm ortaokul ve lise öğrencilerimize üstün başarılar!</p>
         </div>
       </div>
 
@@ -444,6 +463,10 @@
   <script src="./js/data/grade6.js"></script>
   <script src="./js/data/grade7.js"></script>
   <script src="./js/data/grade8.js"></script>
+  <script src="./js/data/grade9.js"></script>
+  <script src="./js/data/grade10.js"></script>
+  <script src="./js/data/grade11.js"></script>
+  <script src="./js/data/grade12.js"></script>
   <script src="./js/audio.js"></script>
   <script src="./js/game3d.js"></script>
   <script src="./js/app.js"></script>

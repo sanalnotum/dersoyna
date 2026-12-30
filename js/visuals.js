@@ -458,7 +458,520 @@ window.KarZirvesi.Visuals = (function () {
       <rect x="430" y="114" width="126" height="66" rx="8" fill="#dcfce7" stroke="#059669"/>
       <text x="493" y="136" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Sabit Terim</text>
       <text x="493" y="160" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">+7</text>
-    `, 'Cebirsel ifade parçaları')
+    `, 'Cebirsel ifade parçaları'),
+
+    // ================= 9. SINIF (MAARİF MODELİ) =================
+    'g9-sayi-kumeleri': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Gerçek Sayı Kümeleri (ℝ = ℚ ∪ 𝕀) ve Aralık Gösterimi</text>
+      <!-- İç içe kümeler -->
+      <rect x="20" y="38" width="292" height="162" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+      <text x="34" y="56" font-size="12" font-weight="900" fill="#0369a1">ℝ (Gerçek Sayılar)</text>
+      <rect x="30" y="64" width="176" height="126" rx="11" fill="#dcfce7" stroke="#059669" stroke-width="2"/>
+      <text x="40" y="81" font-size="11.5" font-weight="900" fill="#047857">ℚ (Rasyonel: −3/4, 0,3̄)</text>
+      <rect x="40" y="89" width="150" height="92" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="50" y="106" font-size="11" font-weight="900" fill="#b45309">ℤ (Tam: ..., −2, −1)</text>
+      <rect x="52" y="114" width="124" height="58" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+      <text x="114" y="135" text-anchor="middle" font-size="11.5" font-weight="900" fill="#be123c">ℕ (Doğal Sayılar)</text>
+      <text x="114" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0, 1, 2, 3, ...</text>
+      <rect x="214" y="64" width="88" height="126" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+      <text x="258" y="86" text-anchor="middle" font-size="12" font-weight="900" fill="#6d28d9">𝕀 (İrrasyonel)</text>
+      <text x="258" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">√2, −√5</text>
+      <text x="258" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">π, e</text>
+      <text x="258" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">ℚ ∩ 𝕀 = ∅</text>
+      <!-- Aralık gösterimi -->
+      <rect x="326" y="38" width="234" height="162" rx="12" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="443" y="59" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c4a6e">Gerçek Sayı Aralıkları</text>
+      <line x1="344" y1="92" x2="542" y2="92" stroke="#334155" stroke-width="2"/>
+      <line x1="382" y1="92" x2="504" y2="92" stroke="#0284c7" stroke-width="5"/>
+      <circle cx="382" cy="92" r="5.5" fill="#0284c7"/><circle cx="504" cy="92" r="5.5" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>
+      <text x="382" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">−2</text>
+      <text x="504" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">5</text>
+      <text x="443" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0284c7">[−2, 5)  ⇒  −2 ≤ x &lt; 5</text>
+      <text x="443" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">● Köşeli [ ] : Uç nokta DAHİL</text>
+      <text x="443" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">○ Yuvarlak ( ) : Uç nokta HARİÇ</text>
+      <text x="443" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">İki gerçek sayı arası sonsuz sayı içerir</text>
+    `, 'Gerçek sayı kümeleri ve aralıklar'),
+
+    'g9-islem-ozellikleri': () => wrap(580, 206, `
+      <rect width="580" height="206" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Gerçek Sayılarda İşlem Özellikleri ve Cebirsel Analoji</text>
+      <rect x="20" y="38" width="174" height="150" rx="10" fill="#fff" stroke="#7dd3fc" stroke-width="1.8"/>
+      <text x="107" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">Temel Özellikler</text>
+      <text x="32" y="83" font-size="11" font-weight="700" fill="#0f172a">• Değişme: a+b = b+a</text>
+      <text x="32" y="104" font-size="11" font-weight="700" fill="#0f172a">• Birleşme: (a·b)·c = a·(b·c)</text>
+      <text x="32" y="125" font-size="11" font-weight="700" fill="#0f172a">• Etkisiz: a+0=a | a·1=a</text>
+      <text x="32" y="146" font-size="11" font-weight="700" fill="#0f172a">• Ters: a+(−a)=0 | a·(1/a)=1</text>
+      <text x="32" y="169" font-size="10.5" font-weight="800" fill="#e11d48">• 0’ın çarpmaya göre tersi YOK</text>
+      <rect x="204" y="38" width="174" height="150" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="291" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">Dağılma → Alan Modeli</text>
+      <rect x="224" y="72" width="76" height="58" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+      <rect x="300" y="72" width="54" height="58" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+      <text x="262" y="105" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0c4a6e">a·b</text>
+      <text x="327" y="105" text-anchor="middle" font-size="12.5" font-weight="900" fill="#065f46">a·c</text>
+      <text x="216" y="104" text-anchor="end" font-size="11" font-weight="800" fill="#0f172a">a</text>
+      <text x="262" y="145" text-anchor="middle" font-size="11" font-weight="800">b</text>
+      <text x="327" y="145" text-anchor="middle" font-size="11" font-weight="800">c</text>
+      <text x="291" y="172" text-anchor="middle" font-size="11.5" font-weight="900" fill="#059669">a·(b + c) = a·b + a·c</text>
+      <rect x="388" y="38" width="172" height="150" rx="10" fill="#fff" stroke="#fcd34d" stroke-width="1.8"/>
+      <text x="474" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">Cebirsel Özdeşlikler</text>
+      <text x="474" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">(a+b)² = a² + 2ab + b²</text>
+      <text x="474" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">(a−b)² = a² − 2ab + b²</text>
+      <text x="474" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e11d48">a² − b² = (a−b)(a+b)</text>
+      <text x="474" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Örnek: 99² = (100−1)² = 9801</text>
+    `, 'Gerçek sayıların işlem özellikleri'),
+
+    'g9-dogrusal-fonksiyon': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Doğrusal Referans f(x) = x ve g(x) = a·f(x − r) + k Dönüşümleri</text>
+      <!-- Koordinat düzlemi -->
+      <rect x="24" y="36" width="248" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.6"/>
+      <line x1="42" y1="126" x2="254" y2="126" stroke="#334155" stroke-width="1.8"/>
+      <line x1="148" y1="46" x2="148" y2="194" stroke="#334155" stroke-width="1.8"/>
+      <text x="256" y="130" font-size="11" font-weight="800" fill="#334155">x</text>
+      <text x="154" y="54" font-size="11" font-weight="800" fill="#334155">y</text>
+      <!-- f(x)=x -->
+      <line x1="86" y1="188" x2="210" y2="64" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="6,4"/>
+      <text x="214" y="70" font-size="10.5" font-weight="800" fill="#64748b">f(x)=x</text>
+      <!-- g(x)=2x-2 -->
+      <line x1="120" y1="194" x2="196" y2="48" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="172" cy="126" r="4.5" fill="#e11d48"/><text x="180" y="140" font-size="10.5" font-weight="900" fill="#e11d48">Sıfırı (1,0)</text>
+      <circle cx="148" cy="164" r="4.5" fill="#059669"/><text x="104" y="168" font-size="10.5" font-weight="900" fill="#059669">(0,−2)</text>
+      <text x="198" y="56" font-size="11" font-weight="900" fill="#0284c7">g(x)=2x−2</text>
+      <!-- Nitel özellikler kutusu -->
+      <rect x="288" y="36" width="272" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="424" y="58" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0c4a6e">Doğrusal Fonksiyonun Nitel Özellikleri</text>
+      <text x="302" y="82" font-size="11.5" font-weight="800" fill="#0284c7">• Eğim (a): a &gt; 0 → Artan | a &lt; 0 → Azalan</text>
+      <text x="302" y="104" font-size="11.5" font-weight="800" fill="#e11d48">• Fonksiyonun Sıfırı: ax + b = 0 ⇒ x = −b/a</text>
+      <text x="302" y="126" font-size="11.5" font-weight="800" fill="#059669">• İşaret: Sıfırın bir yanında (+), diğerinde (−)</text>
+      <text x="302" y="148" font-size="11.5" font-weight="800" fill="#b45309">• Öteleme: f(x−r) sağa r br | +k yukarı k br</text>
+      <text x="302" y="172" font-size="11.5" font-weight="800" fill="#475569">• Tanım Kümesi: ℝ · Görüntü Kümesi: ℝ (a≠0)</text>
+      <text x="302" y="192" font-size="11" font-weight="800" fill="#0f172a">• Her doğrusal fonksiyon (a≠0) bire birdir!</text>
+    `, 'Doğrusal fonksiyon grafiği ve nitel özellikleri'),
+
+    'g9-mutlak-deger': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Mutlak Değer Fonksiyonu: m(x) = ±|ax + b| + c (V Grafiği)</text>
+      <rect x="24" y="36" width="248" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.6"/>
+      <line x1="40" y1="154" x2="256" y2="154" stroke="#334155" stroke-width="1.8"/>
+      <line x1="114" y1="46" x2="114" y2="194" stroke="#334155" stroke-width="1.8"/>
+      <!-- m(x) = |x-2| - 1 -->
+      <polyline points="56,64 162,174 246,86" fill="none" stroke="#e11d48" stroke-width="3.2"/>
+      <line x1="162" y1="50" x2="162" y2="188" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,4"/>
+      <circle cx="162" cy="174" r="5" fill="#0284c7"/>
+      <text x="162" y="192" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0284c7">Kırılma (2, −1)</text>
+      <circle cx="143" cy="154" r="4" fill="#059669"/><circle cx="181" cy="154" r="4" fill="#059669"/>
+      <text x="210" y="76" font-size="11" font-weight="900" fill="#e11d48">|x−2|−1</text>
+      <text x="162" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">Simetri x=2</text>
+      <!-- Özellikler -->
+      <rect x="288" y="36" width="272" height="168" rx="10" fill="#fff" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="424" y="58" text-anchor="middle" font-size="12.5" font-weight="900" fill="#be123c">Kritik Nokta ve Nitel Özellikler</text>
+      <text x="302" y="84" font-size="11.5" font-weight="800" fill="#0f172a">• Kritik nokta: ax + b = 0 ⇒ x₀ = −b/a</text>
+      <text x="302" y="108" font-size="11.5" font-weight="800" fill="#0284c7">• (+)|ax+b|+c → Kollar YUKARI · En küçük = c</text>
+      <text x="302" y="132" font-size="11.5" font-weight="800" fill="#e11d48">• (−)|ax+b|+c → Kollar AŞAĞI · En büyük = c</text>
+      <text x="302" y="156" font-size="11.5" font-weight="800" fill="#059669">• Görüntü: [c, ∞) veya (−∞, c]</text>
+      <text x="302" y="182" font-size="11" font-weight="800" fill="#b45309">• Simetri ekseni x = x₀ doğrusudur (Bire bir DEĞİL!)</text>
+    `, 'Mutlak değer fonksiyonu grafiği'),
+
+    'g9-dogrusal-prob': () => wrap(580, 206, `
+      <rect width="580" height="206" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Doğrusal Modelleme, Tarife Karşılaştırma ve Eşitsizlikler</text>
+      <rect x="24" y="38" width="252" height="152" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <line x1="52" y1="164" x2="256" y2="164" stroke="#334155" stroke-width="1.8"/>
+      <line x1="52" y1="52" x2="52" y2="164" stroke="#334155" stroke-width="1.8"/>
+      <line x1="52" y1="142" x2="242" y2="66" stroke="#0284c7" stroke-width="2.8"/>
+      <line x1="52" y1="114" x2="242" y2="86" stroke="#e11d48" stroke-width="2.8"/>
+      <circle cx="156" cy="99" r="5" fill="#059669"/>
+      <line x1="156" y1="99" x2="156" y2="164" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="156" y="178" text-anchor="middle" font-size="10.5" font-weight="900" fill="#059669">Eşitlenme (x₀)</text>
+      <text x="218" y="64" font-size="10.5" font-weight="800" fill="#0284c7">A Paketi</text>
+      <text x="218" y="102" font-size="10.5" font-weight="800" fill="#e11d48">B Paketi</text>
+      <rect x="292" y="38" width="264" height="152" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="424" y="61" text-anchor="middle" font-size="12.5" font-weight="900" fill="#047857">Model Kurma &amp; Eşitsizlik Kuralı</text>
+      <text x="306" y="88" font-size="11.5" font-weight="800" fill="#0f172a">1. Sabit ücret + (Birim × x) = f(x)</text>
+      <text x="306" y="112" font-size="11.5" font-weight="800" fill="#0284c7">2. Kesişim: f(x) = g(x) denklemini çöz</text>
+      <text x="306" y="136" font-size="11.5" font-weight="800" fill="#e11d48">3. |x − a| ≤ r  ⇔  a − r ≤ x ≤ a + r</text>
+      <text x="306" y="160" font-size="11.5" font-weight="800" fill="#b45309">4. Negatif sayı ile çarp/böl → YÖN DEĞİŞİR!</text>
+    `, 'Doğrusal denklem ve eşitsizlik modellemesi'),
+
+    // ================= 10. SINIF (MAARİF MODELİ) =================
+    'g10-trigonometri-alan': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Dik Üçgende Trigonometrik Oranlar ve Sinüs–Kosinüs Teoremleri</text>
+      <!-- Dik üçgen -->
+      <rect x="20" y="36" width="246" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <polygon points="56,166 226,166 226,64" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.8"/>
+      <rect x="212" y="152" width="14" height="14" fill="none" stroke="#0c4a6e" stroke-width="2"/>
+      <path d="M 88 166 A 32 32 0 0 0 83 150" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+      <text x="95" y="159" font-size="13" font-weight="900" fill="#e11d48">α</text>
+      <text x="142" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">Komşu (b)</text>
+      <text x="234" y="118" font-size="11.5" font-weight="800" fill="#e11d48">Karşı</text>
+      <text x="234" y="133" font-size="11.5" font-weight="800" fill="#e11d48">(a)</text>
+      <text x="122" y="106" font-size="11.5" font-weight="900" fill="#0284c7" transform="rotate(-31 122 106)">Hipotenüs (c)</text>
+      <!-- Özdeşlikler ve teoremler -->
+      <rect x="280" y="36" width="280" height="168" rx="10" fill="#fff" stroke="#fcd34d" stroke-width="1.8"/>
+      <text x="420" y="57" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b45309">Özdeşlikler &amp; Teoremler</text>
+      <text x="294" y="80" font-size="11.5" font-weight="800" fill="#0f172a">sin α = a/c  |  cos α = b/c  |  tan α = a/b</text>
+      <text x="294" y="103" font-size="11.5" font-weight="900" fill="#0284c7">sin²α + cos²α = 1   ·   tan α · cot α = 1</text>
+      <text x="294" y="128" font-size="11.5" font-weight="900" fill="#e11d48">Kosinüs: a² = b² + c² − 2bc·cos A</text>
+      <text x="294" y="153" font-size="11.5" font-weight="900" fill="#059669">Sinüs: a/sin A = b/sin B = c/sin C = 2R</text>
+      <text x="294" y="178" font-size="11.5" font-weight="800" fill="#475569">Alan(ABC) = ½ · b · c · sin A</text>
+    `, 'Dik üçgende trigonometri ve sinüs kosinüs teoremleri'),
+
+    'g10-ucgen-yardimci-alan': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Üçgende Yardımcı Elemanlar (Açıortay, Ağırlık Merkezi) ve Alan Oranı</text>
+      <!-- İç açıortay -->
+      <rect x="20" y="38" width="174" height="160" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="107" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">İç Açıortay Teoremi</text>
+      <polygon points="107,68 42,148 172,148" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>
+      <line x1="107" y1="68" x2="115" y2="148" stroke="#e11d48" stroke-width="2.4"/>
+      <text x="64" y="106" font-size="11.5" font-weight="900" fill="#0c4a6e">c</text>
+      <text x="148" y="106" font-size="11.5" font-weight="900" fill="#0c4a6e">b</text>
+      <text x="76" y="162" font-size="11.5" font-weight="900" fill="#e11d48">m</text>
+      <text x="142" y="162" font-size="11.5" font-weight="900" fill="#e11d48">n</text>
+      <text x="107" y="186" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">c / m = b / n</text>
+      <!-- Ağırlık Merkezi G -->
+      <rect x="204" y="38" width="174" height="160" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="291" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">Kenarortay &amp; G (2:1)</text>
+      <polygon points="291,68 226,150 356,150" fill="#dcfce7" stroke="#059669" stroke-width="2.4"/>
+      <line x1="291" y1="68" x2="291" y2="150" stroke="#d97706" stroke-width="2.4"/>
+      <circle cx="291" cy="122" r="4.5" fill="#e11d48"/>
+      <text x="302" y="126" font-size="12" font-weight="900" fill="#e11d48">G</text>
+      <text x="279" y="102" font-size="11" font-weight="900" fill="#b45309">2k</text>
+      <text x="282" y="142" font-size="11" font-weight="900" fill="#b45309">k</text>
+      <text x="291" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3 kenarortay 6 EŞ ALAN</text>
+      <text x="291" y="188" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">(S, S, S, S, S, S)</text>
+      <!-- Alan oranı -->
+      <rect x="388" y="38" width="172" height="160" rx="10" fill="#fff" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="474" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">Tepe Ortak → Alan Oranı</text>
+      <polygon points="462,70 406,148 542,148" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="462" y1="70" x2="452" y2="148" stroke="#0284c7" stroke-width="2.4"/>
+      <text x="434" y="132" font-size="12" font-weight="900" fill="#0284c7">2S</text>
+      <text x="492" y="132" font-size="12" font-weight="900" fill="#be123c">3S</text>
+      <text x="428" y="162" font-size="11" font-weight="800">2k</text>
+      <text x="496" y="162" font-size="11" font-weight="800">3k</text>
+      <text x="474" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Yükseklik eş → Alan ∝ Taban</text>
+    `, 'Üçgenin yardımcı elemanları ve alan'),
+
+    'g10-iki-kategorik-veri': () => wrap(580, 208, `
+      <rect width="580" height="208" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">İki Kategorik Değişken: Çift Yönlü Tablo ve Koşullu Yüzde</text>
+      <!-- Tablo -->
+      <rect x="22" y="40" width="302" height="148" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="22" y="40" width="302" height="32" rx="8" fill="#0284c7"/>
+      <text x="78" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">Spor / Seviye</text>
+      <text x="158" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">Kayak</text>
+      <text x="218" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">Kızak</text>
+      <text x="284" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">Toplam</text>
+      <line x1="22" y1="110" x2="324" y2="110" stroke="#e2e8f0" stroke-width="1.5"/>
+      <line x1="22" y1="148" x2="324" y2="148" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="78" y="96" text-anchor="middle" font-size="11.5" font-weight="800">9. Sınıf</text>
+      <text x="158" y="96" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">36</text>
+      <text x="218" y="96" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">24</text>
+      <text x="284" y="96" text-anchor="middle" font-size="12" font-weight="900">60</text>
+      <text x="78" y="134" text-anchor="middle" font-size="11.5" font-weight="800">10. Sınıf</text>
+      <text x="158" y="134" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">16</text>
+      <text x="218" y="134" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">24</text>
+      <text x="284" y="134" text-anchor="middle" font-size="12" font-weight="900">40</text>
+      <text x="78" y="172" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">Toplam</text>
+      <text x="158" y="172" text-anchor="middle" font-size="12" font-weight="900">52</text>
+      <text x="218" y="172" text-anchor="middle" font-size="12" font-weight="900">48</text>
+      <text x="284" y="172" text-anchor="middle" font-size="12" font-weight="900" fill="#e11d48">100</text>
+      <!-- Koşullu yüzde yorumu -->
+      <rect x="338" y="40" width="222" height="148" rx="10" fill="#fff" stroke="#fcd34d" stroke-width="1.8"/>
+      <text x="449" y="63" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">İlişkililik Kararı</text>
+      <text x="350" y="90" font-size="11" font-weight="800" fill="#0284c7">9. Sınıfta Kayak: 36/60 = %60</text>
+      <text x="350" y="114" font-size="11" font-weight="800" fill="#e11d48">10. Sınıfta Kayak: 16/40 = %40</text>
+      <text x="350" y="142" font-size="11" font-weight="800" fill="#059669">Koşullu yüzdeler farklı (%60 ≠ %40)</text>
+      <text x="350" y="164" font-size="11" font-weight="900" fill="#0f172a">⇒ İki değişken İLİŞKİLİDİR!</text>
+    `, 'İki kategorik değişkenli çift yönlü tablo'),
+
+    'g10-asal-ebob-ekok-bolme': () => wrap(580, 208, `
+      <rect width="580" height="208" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Asal Çarpanlar, Pozitif Bölen Sayısı, EBOB–EKOK ve Kalan</text>
+      <rect x="20" y="38" width="174" height="154" rx="10" fill="#fff" stroke="#7dd3fc" stroke-width="1.8"/>
+      <text x="107" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">Pozitif Bölen (PBS)</text>
+      <text x="107" y="86" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">A = pᵃ · qᵇ · rᶜ</text>
+      <text x="107" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#e11d48">PBS = (a+1)(b+1)(c+1)</text>
+      <text x="107" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Örnek: 72 = 2³ · 3²</text>
+      <text x="107" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">PBS = (3+1)(2+1) = 12</text>
+      <text x="107" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Tam bölen = 2 · PBS = 24</text>
+      <rect x="204" y="38" width="174" height="154" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="291" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">EBOB &amp; EKOK</text>
+      <text x="291" y="88" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">EBOB(a,b)·EKOK(a,b) = a·b</text>
+      <text x="291" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">EBOB: Ortak taban, KÜÇÜK üs</text>
+      <text x="291" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">EKOK: Tüm taban, BÜYÜK üs</text>
+      <text x="291" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">Aralarında asal → EBOB = 1</text>
+      <rect x="388" y="38" width="172" height="154" rx="10" fill="#fff" stroke="#fcd34d" stroke-width="1.8"/>
+      <text x="474" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">Bölünebilme Kalanları</text>
+      <text x="400" y="84" font-size="11" font-weight="800" fill="#0f172a">• 3 ve 9: Rakamlar toplamı</text>
+      <text x="400" y="106" font-size="11" font-weight="800" fill="#0f172a">• 4: Son 2 basamak</text>
+      <text x="400" y="128" font-size="11" font-weight="800" fill="#0f172a">• 8: Son 3 basamak</text>
+      <text x="400" y="150" font-size="11" font-weight="800" fill="#0f172a">• 11: Sağdan (+ − + − ...)</text>
+      <text x="400" y="174" font-size="10.5" font-weight="800" fill="#e11d48">• İşlemde sayılar yerine KALAN yaz!</text>
+    `, 'Asal çarpanlar, EBOB EKOK ve bölünebilme'),
+
+    'g10-fonksiyon-parabol': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Karesel Referans f(x) = x² ve g(x) = a·(x − r)² + k Parabolü</text>
+      <rect x="24" y="36" width="248" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.6"/>
+      <line x1="40" y1="158" x2="254" y2="158" stroke="#334155" stroke-width="1.8"/>
+      <line x1="112" y1="46" x2="112" y2="194" stroke="#334155" stroke-width="1.8"/>
+      <!-- f(x) = x^2 kesikli -->
+      <path d="M 62 58 Q 112 258 162 58" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+      <!-- g(x) = (x-2)^2 - 1 -->
+      <path d="M 102 68 Q 162 276 222 68" fill="none" stroke="#0284c7" stroke-width="3.2"/>
+      <line x1="162" y1="48" x2="162" y2="190" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <circle cx="162" cy="172" r="5" fill="#e11d48"/>
+      <text x="166" y="192" text-anchor="middle" font-size="10.5" font-weight="900" fill="#e11d48">Tepe T(r, k) = (2, −1)</text>
+      <text x="218" y="64" font-size="10.5" font-weight="900" fill="#0284c7">g(x)</text>
+      <text x="66" y="56" font-size="10" font-weight="800" fill="#64748b">y=x²</text>
+      <!-- Özellik kutusu -->
+      <rect x="288" y="36" width="272" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="424" y="58" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0c4a6e">Karesel Fonksiyon Analizi</text>
+      <text x="302" y="84" font-size="11.5" font-weight="800" fill="#e11d48">• Tepe Noktası: T(r, k)  |  Simetri: x = r</text>
+      <text x="302" y="108" font-size="11.5" font-weight="800" fill="#0284c7">• a &gt; 0 → Kollar YUKARI · En küçük = k</text>
+      <text x="302" y="132" font-size="11.5" font-weight="800" fill="#059669">• a &lt; 0 → Kollar AŞAĞI · En büyük = k</text>
+      <text x="302" y="156" font-size="11.5" font-weight="800" fill="#b45309">• Dikey doğru testi: 1 kez keser → Fonksiyon</text>
+      <text x="302" y="182" font-size="11" font-weight="800" fill="#475569">• a &gt; 0 için (−∞, r] azalan, [r, ∞) artan!</text>
+    `, 'Karesel parabol grafiği ve tepe noktası'),
+
+    // ================= 11. SINIF (MAARİF MODELİ) =================
+    'g11-iki-nicel-veri': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">İki Nicel Değişken: Saçılım Grafiği ve İlişki Yönü</text>
+      <!-- Pozitif ilişki -->
+      <rect x="20" y="38" width="174" height="158" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="107" y="57" text-anchor="middle" font-size="11.5" font-weight="900" fill="#059669">Pozitif Doğrusal (r &gt; 0)</text>
+      <line x1="42" y1="158" x2="174" y2="158" stroke="#334155" stroke-width="1.6"/>
+      <line x1="42" y1="68" x2="42" y2="158" stroke="#334155" stroke-width="1.6"/>
+      <line x1="50" y1="150" x2="164" y2="76" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+      ${[[54,145],[70,136],[86,125],[104,118],[120,103],[138,94],[156,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.8" fill="#0284c7"/>`).join('')}
+      <text x="107" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">x artarken y de artar</text>
+      <!-- Negatif ilişki -->
+      <rect x="204" y="38" width="174" height="158" rx="10" fill="#fff" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="291" y="57" text-anchor="middle" font-size="11.5" font-weight="900" fill="#e11d48">Negatif Doğrusal (r &lt; 0)</text>
+      <line x1="226" y1="158" x2="358" y2="158" stroke="#334155" stroke-width="1.6"/>
+      <line x1="226" y1="68" x2="226" y2="158" stroke="#334155" stroke-width="1.6"/>
+      <line x1="234" y1="78" x2="350" y2="150" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+      ${[[238,82],[256,92],[274,104],[292,115],[310,124],[328,138],[344,146]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.8" fill="#e11d48"/>`).join('')}
+      <text x="291" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">x artarken y azalır</text>
+      <!-- Aykırı & Uyarı -->
+      <rect x="388" y="38" width="172" height="158" rx="10" fill="#fff" stroke="#fcd34d" stroke-width="1.8"/>
+      <text x="474" y="57" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">İlişkisiz &amp; Kritik Not</text>
+      <line x1="410" y1="138" x2="542" y2="138" stroke="#334155" stroke-width="1.6"/>
+      <line x1="410" y1="68" x2="410" y2="138" stroke="#334155" stroke-width="1.6"/>
+      ${[[425,84],[444,124],[460,78],[478,118],[496,86],[514,126],[530,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#64748b"/>`).join('')}
+      <text x="474" y="160" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">İlişki ≠ Nedensellik!</text>
+      <text x="474" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Korelasyon (r) ∈ [−1, 1]</text>
+    `, 'İki nicel değişken saçılım grafikleri'),
+
+    'g11-dortgenler-genel': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Genel Dörtgende Köşegen, Dik Kesişme ve Alan Özellikleri</text>
+      <!-- Köşegenleri dik dörtgen -->
+      <rect x="20" y="38" width="256" height="160" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <polygon points="148,54 236,112 148,162 60,112" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.6"/>
+      <line x1="148" y1="54" x2="148" y2="162" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+      <line x1="60" y1="112" x2="236" y2="112" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+      <rect x="148" y="100" width="12" height="12" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="96" y="80" font-size="12" font-weight="900" fill="#0c4a6e">a</text>
+      <text x="196" y="80" font-size="12" font-weight="900" fill="#0c4a6e">b</text>
+      <text x="196" y="146" font-size="12" font-weight="900" fill="#0c4a6e">c</text>
+      <text x="96" y="146" font-size="12" font-weight="900" fill="#0c4a6e">d</text>
+      <text x="148" y="185" text-anchor="middle" font-size="12" font-weight="900" fill="#e11d48">AC ⊥ BD ⇒ a² + c² = b² + d²</text>
+      <!-- Alan ve orta nokta -->
+      <rect x="290" y="38" width="270" height="160" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="425" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#059669">Köşegen Alan &amp; Orta Noktalar</text>
+      <text x="304" y="86" font-size="11.5" font-weight="800" fill="#0f172a">• İç açılar toplamı = Dış açılar = 360°</text>
+      <text x="304" y="110" font-size="11.5" font-weight="800" fill="#0284c7">• Alan = ½ · |AC| · |BD| · sin α</text>
+      <text x="304" y="134" font-size="11.5" font-weight="800" fill="#e11d48">• Köşegen 4 bölge: S₁ · S₃ = S₂ · S₄</text>
+      <text x="304" y="158" font-size="11.5" font-weight="800" fill="#059669">• Kenar orta noktaları → Paralelkenar</text>
+      <text x="304" y="180" font-size="11" font-weight="800" fill="#b45309">• Alan(KLMN) = Alan(ABCD) / 2</text>
+    `, 'Genel dörtgen özellikleri'),
+
+    'g11-ozel-dortgenler': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Özel Dörtgenler Ailesi: Yamuk, Paralelkenar, Eşkenar Dörtgen, Kare</text>
+      <!-- Yamuk -->
+      <polygon points="48,66 116,66 144,126 24,126" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+      <line x1="36" y1="96" x2="130" y2="96" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="84" y="148" text-anchor="middle" font-size="11.5" font-weight="900">Yamuk</text>
+      <text x="84" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#0284c7">Orta Taban=(a+c)/2</text>
+      <text x="84" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Alan = [(a+c)/2]·h</text>
+      <!-- Paralelkenar -->
+      <polygon points="184,66 276,66 254,126 162,126" fill="#bbf7d0" stroke="#059669" stroke-width="2.5"/>
+      <line x1="184" y1="66" x2="254" y2="126" stroke="#065f46" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="276" y1="66" x2="162" y2="126" stroke="#065f46" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="220" y="148" text-anchor="middle" font-size="11.5" font-weight="900">Paralelkenar</text>
+      <text x="220" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">Köşegenler ortalar</text>
+      <text x="220" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Ardışık açılar = 180°</text>
+      <!-- Eşkenar Dörtgen -->
+      <polygon points="356,56 410,96 356,136 302,96" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+      <line x1="356" y1="56" x2="356" y2="136" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="3,3"/>
+      <line x1="302" y1="96" x2="410" y2="96" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="3,3"/>
+      <text x="356" y="156" text-anchor="middle" font-size="11.5" font-weight="900">Eşkenar Dörtgen</text>
+      <text x="356" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">e ⊥ f  |  Alan = (e·f)/2</text>
+      <text x="356" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Köşegenler açıortay</text>
+      <!-- Kare & Deltoid -->
+      <rect x="462" y="60" width="70" height="70" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
+      <line x1="462" y1="60" x2="532" y2="130" stroke="#9f1239" stroke-width="1.6" stroke-dasharray="3,3"/>
+      <line x1="532" y1="60" x2="462" y2="130" stroke="#9f1239" stroke-width="1.6" stroke-dasharray="3,3"/>
+      <text x="497" y="148" text-anchor="middle" font-size="11.5" font-weight="900">Kare (45°–45°)</text>
+      <text x="497" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">Köşegen = a√2</text>
+      <text x="497" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">4 simetri ekseni</text>
+    `, 'Özel dörtgenler ailesi'),
+
+    'g11-cokgenler': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Dışbükey / İçbükey Çokgenler ve Düzgün Çokgen Formülleri</text>
+      <!-- Düzgün altıgen -->
+      <rect x="20" y="38" width="218" height="160" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <polygon points="129,56 178,84 178,136 129,164 80,136 80,84" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.6"/>
+      <line x1="129" y1="56" x2="129" y2="164" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="80" y1="84" x2="178" y2="136" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="178" y1="84" x2="80" y2="136" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="129" y="186" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">Düzgün Altıgen = 6 Eşkenar Üçgen</text>
+      <!-- Formül kartı -->
+      <rect x="252" y="38" width="308" height="160" rx="10" fill="#fff" stroke="#fcd34d" stroke-width="1.8"/>
+      <text x="406" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b45309">n Kenarlı Dışbükey Çokgen</text>
+      <text x="268" y="86" font-size="11.5" font-weight="800" fill="#0f172a">• İç Açılar Toplamı = (n − 2) · 180°</text>
+      <text x="268" y="110" font-size="11.5" font-weight="800" fill="#0284c7">• Dış Açılar Toplamı = 360° (Sabit!)</text>
+      <text x="268" y="134" font-size="11.5" font-weight="800" fill="#059669">• Düzgün 1 Dış Açı = 360°/n  |  İç = 180° − Dış</text>
+      <text x="268" y="158" font-size="11.5" font-weight="800" fill="#e11d48">• Toplam Köşegen Sayısı = n·(n − 3) / 2</text>
+      <text x="268" y="182" font-size="11" font-weight="800" fill="#6d28d9">• İçbükey: En az 1 iç açısı &gt; 180° (köşegen dışarı taşar)</text>
+    `, 'Çokgenler ve düzgün altıgen'),
+
+    'g11-trigo-fonksiyonlar': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Trigonometrik Fonksiyonlar: g(x) = k · sin(mx + r) + s</text>
+      <!-- Dalga grafiği -->
+      <rect x="20" y="36" width="286" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <line x1="36" y1="120" x2="294" y2="120" stroke="#334155" stroke-width="1.8"/>
+      <line x1="62" y1="48" x2="62" y2="192" stroke="#334155" stroke-width="1.8"/>
+      <!-- sin(x) kesikli -->
+      <path d="M 62 120 C 86 80, 108 80, 132 120 C 156 160, 178 160, 202 120 C 226 80, 248 80, 272 120" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+      <!-- 2sin(x) mavi -->
+      <path d="M 62 120 C 86 52, 108 52, 132 120 C 156 188, 178 188, 202 120 C 226 52, 248 52, 272 120" fill="none" stroke="#0284c7" stroke-width="3"/>
+      <text x="132" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">π</text>
+      <text x="202" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">2π</text>
+      <text x="50" y="66" text-anchor="end" font-size="10.5" font-weight="900" fill="#0284c7">+2</text>
+      <text x="50" y="182" text-anchor="end" font-size="10.5" font-weight="900" fill="#0284c7">−2</text>
+      <text x="234" y="60" font-size="10.5" font-weight="900" fill="#0284c7">2·sin x</text>
+      <text x="108" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">Periyot T = 2π / |m|</text>
+      <!-- Özellikler -->
+      <rect x="318" y="36" width="242" height="168" rx="10" fill="#fff" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="439" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#be123c">Genlik, Periyot &amp; Değer Kümesi</text>
+      <text x="328" y="83" font-size="10.8" font-weight="800" fill="#0284c7">• sin x, cos x: Periyot T = 2π / |m|</text>
+      <text x="328" y="105" font-size="10.8" font-weight="800" fill="#059669">• tan x, cot x: Periyot T = π / |m|</text>
+      <text x="328" y="127" font-size="10.5" font-weight="800" fill="#e11d48">• Max = |k| + s  |  Min = −|k| + s</text>
+      <text x="328" y="149" font-size="10.3" font-weight="800" fill="#b45309">• sin: Tek (−sin x) | cos: Çift (cos x)</text>
+      <text x="328" y="173" font-size="10.3" font-weight="800" fill="#475569">• tan x tanımsız: x = π/2 + kπ</text>
+      <text x="328" y="192" font-size="10.3" font-weight="800" fill="#475569">• cot x tanımsız: x = kπ (k ∈ ℤ)</text>
+    `, 'Trigonometrik fonksiyonlar ve grafik dönüşümleri'),
+
+    // ================= 12. SINIF (MEVCUT MÜFREDAT / AYT) =================
+    'g12-logaritma-ozellik': () => wrap(580, 218, `
+      <rect width="580" height="218" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Üstel Fonksiyon (aˣ) ile Logaritma (logₐ x) Simetrisi ve Kuralları</text>
+      <rect x="20" y="36" width="228" height="168" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <line x1="36" y1="154" x2="234" y2="154" stroke="#334155" stroke-width="1.6"/>
+      <line x1="88" y1="48" x2="88" y2="194" stroke="#334155" stroke-width="1.6"/>
+      <!-- y = x simetri ekseni -->
+      <line x1="48" y1="194" x2="206" y2="46" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <text x="206" y="60" font-size="10" font-weight="800" fill="#64748b">y=x</text>
+      <!-- y = 2^x -->
+      <path d="M 42 150 Q 88 148 110 120 T 144 50" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+      <circle cx="88" cy="134" r="4" fill="#0284c7"/><text x="58" y="130" font-size="10" font-weight="900" fill="#0284c7">(0,1)</text>
+      <text x="150" y="58" font-size="10.5" font-weight="900" fill="#0284c7">y=2ˣ</text>
+      <!-- y = log2 x -->
+      <path d="M 94 190 Q 102 154 134 136 T 226 106" fill="none" stroke="#e11d48" stroke-width="2.8"/>
+      <circle cx="108" cy="154" r="4" fill="#e11d48"/><text x="116" y="168" font-size="10" font-weight="900" fill="#e11d48">(1,0)</text>
+      <text x="184" y="126" font-size="10.5" font-weight="900" fill="#e11d48">log₂x</text>
+      <!-- Özellikler -->
+      <rect x="262" y="36" width="298" height="168" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="411" y="58" text-anchor="middle" font-size="12.5" font-weight="900" fill="#059669">Temel Logaritma Özellikleri</text>
+      <text x="276" y="82" font-size="11.5" font-weight="900" fill="#0c4a6e">• aˣ = b  ⇔  x = logₐ b   (a&gt;0, a≠1, b&gt;0)</text>
+      <text x="276" y="106" font-size="11.5" font-weight="800" fill="#0284c7">• logₐ(x·y) = logₐx + logₐy  |  logₐ(x/y) = logₐx − logₐy</text>
+      <text x="276" y="130" font-size="11.5" font-weight="800" fill="#e11d48">• logₐᵐ(bⁿ) = (n/m) · logₐ b   ·   a^(logₐ b) = b</text>
+      <text x="276" y="154" font-size="11.5" font-weight="800" fill="#b45309">• Taban Değiştirme: logₐ b = log_c b / log_c a</text>
+      <text x="276" y="178" font-size="11.5" font-weight="800" fill="#059669">• log₁₀x = log x   |   logₑx = ln x  (ln e = 1)</text>
+    `, 'Üstel ve logaritma fonksiyonu grafiği'),
+
+    'g12-log-denklem-model': () => wrap(580, 206, `
+      <rect width="580" height="206" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Logaritmik Eşitsizlikler ve Gerçek Hayat Modellemesi</text>
+      <rect x="20" y="38" width="262" height="152" rx="10" fill="#fff" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="151" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#be123c">Eşitsizlikte Taban Kuralı (Kritik!)</text>
+      <text x="34" y="88" font-size="11.5" font-weight="900" fill="#059669">1. Taban a &gt; 1 (Artan):</text>
+      <text x="44" y="108" font-size="11.5" font-weight="800" fill="#0f172a">logₐ f(x) &lt; k  ⇔  0 &lt; f(x) &lt; aᵏ</text>
+      <text x="34" y="136" font-size="11.5" font-weight="900" fill="#e11d48">2. Taban 0 &lt; a &lt; 1 (Azalan):</text>
+      <text x="44" y="156" font-size="11.5" font-weight="800" fill="#0f172a">logₐ f(x) &lt; k  ⇔  f(x) &gt; aᵏ (YÖN DEĞİŞİR!)</text>
+      <text x="151" y="180" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">⚠️ Her zaman f(x) &gt; 0 tanım şartını kesiştir!</text>
+      <rect x="296" y="38" width="264" height="152" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="428" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">Gerçek Hayat Modelleri</text>
+      <text x="310" y="86" font-size="11.5" font-weight="800" fill="#0f172a">• pH Ölçeği: pH = −log[H⁺]</text>
+      <text x="310" y="110" font-size="11.5" font-weight="800" fill="#0f172a">• Deprem (Richter): M = log(I / I₀)</text>
+      <text x="310" y="134" font-size="11.5" font-weight="800" fill="#0f172a">• Ses (Desibel): L = 10 · log(I / 10⁻¹²)</text>
+      <text x="310" y="158" font-size="11.5" font-weight="800" fill="#059669">• Yarılanma / Büyüme: N(t) = N₀ · (1 ± r)ᵗ</text>
+    `, 'Logaritmik eşitsizlikler ve gerçek hayat modelleri'),
+
+    'g12-diziler': () => wrap(580, 212, `
+      <rect width="580" height="212" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Aritmetik Dizi (Sabit Fark d) ve Geometrik Dizi (Sabit Oran r)</text>
+      <rect x="20" y="38" width="262" height="158" rx="10" fill="#fff" stroke="#7dd3fc" stroke-width="2"/>
+      <text x="151" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0284c7">Aritmetik Dizi (+d, +d, ...)</text>
+      <text x="151" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">aₙ = a₁ + (n − 1) · d</text>
+      <text x="151" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">aₙ = aₖ + (n − k) · d</text>
+      <text x="151" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e11d48">Orta Terim: aₙ = (aₙ₋ₖ + aₙ₊ₖ) / 2</text>
+      <text x="151" y="158" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">İlk n Terim: Sₙ = (n/2) · (a₁ + aₙ)</text>
+      <text x="151" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Örnek: 3, 7, 11, 15, ... (d = 4)</text>
+      <rect x="296" y="38" width="264" height="158" rx="10" fill="#fff" stroke="#86efac" stroke-width="2"/>
+      <text x="428" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#059669">Geometrik Dizi (×r, ×r, ...)</text>
+      <text x="428" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">aₙ = a₁ · rⁿ⁻¹</text>
+      <text x="428" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0284c7">aₙ = aₖ · rⁿ⁻ᵏ</text>
+      <text x="428" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e11d48">Orta Terim: aₙ² = aₙ₋ₖ · aₙ₊ₖ</text>
+      <text x="428" y="158" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">İlk n Terim: Sₙ = a₁ · (1 − rⁿ) / (1 − r)</text>
+      <text x="428" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Örnek: 2, 6, 18, 54, ... (r = 3)</text>
+    `, 'Aritmetik ve geometrik diziler'),
+
+    'g12-trigo-toplam-iki-kat': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Toplam–Fark ve İki Kat Açı Formülleri (12. Sınıf / AYT)</text>
+      <rect x="20" y="38" width="272" height="160" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="156" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0284c7">Toplam ve Fark Formülleri</text>
+      <text x="34" y="86" font-size="11" font-weight="800" fill="#0f172a">sin(a±b) = sin a·cos b ± cos a·sin b</text>
+      <text x="34" y="112" font-size="11" font-weight="800" fill="#e11d48">cos(a±b) = cos a·cos b ∓ sin a·sin b</text>
+      <text x="34" y="138" font-size="11" font-weight="800" fill="#059669">tan(a±b) = (tan a ± tan b) / (1 ∓ tan a·tan b)</text>
+      <text x="34" y="168" font-size="10.5" font-weight="800" fill="#b45309">İpucu: sin işaret korur, cos işaret TERS çevirir!</text>
+      <rect x="304" y="38" width="256" height="160" rx="10" fill="#fff" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="432" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#be123c">İki Kat Açı (2x) Formülleri</text>
+      <text x="318" y="86" font-size="11.5" font-weight="900" fill="#0284c7">sin 2x = 2 · sin x · cos x</text>
+      <text x="318" y="112" font-size="11" font-weight="900" fill="#e11d48">cos 2x = cos²x − sin²x</text>
+      <text x="342" y="132" font-size="11" font-weight="800" fill="#0f172a">= 2cos²x − 1 = 1 − 2sin²x</text>
+      <text x="318" y="158" font-size="11" font-weight="900" fill="#059669">tan 2x = (2·tan x) / (1 − tan²x)</text>
+      <text x="318" y="182" font-size="10.5" font-weight="700" fill="#475569">1 − cos 2x = 2sin²x | 1 + cos 2x = 2cos²x</text>
+    `, 'Toplam fark ve iki kat açı formülleri'),
+
+    'g12-trigo-denklem-donusum': () => wrap(580, 214, `
+      <rect width="580" height="214" rx="14" fill="#f0f9ff"/>
+      <text x="290" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Trigonometrik Denklemler ve Analitik Düzlemde Dönüşümler</text>
+      <rect x="20" y="38" width="262" height="160" rx="10" fill="#fff" stroke="#bae6fd" stroke-width="1.8"/>
+      <text x="151" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#0284c7">Trigonometrik Denklemler (k ∈ ℤ)</text>
+      <text x="34" y="84" font-size="11" font-weight="800" fill="#0f172a">• sin x = sin α ⇒ x = α + 2kπ  v  (π−α) + 2kπ</text>
+      <text x="34" y="110" font-size="11" font-weight="800" fill="#e11d48">• cos x = cos α ⇒ x = α + 2kπ  v  −α + 2kπ</text>
+      <text x="34" y="136" font-size="11" font-weight="800" fill="#059669">• tan x = tan α ⇒ x = α + kπ</text>
+      <text x="34" y="162" font-size="11" font-weight="800" fill="#b45309">• cot x = cot α ⇒ x = α + kπ</text>
+      <text x="34" y="185" font-size="10.5" font-weight="700" fill="#475569">Not: a·sin x + b·cos x = c için |c| ≤ √(a²+b²)</text>
+      <rect x="296" y="38" width="264" height="160" rx="10" fill="#fff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="428" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">Nokta Dönüşümleri: P(x, y)</text>
+      <text x="310" y="84" font-size="11" font-weight="800" fill="#0f172a">• Öteleme (a, b): (x + a, y + b)</text>
+      <text x="310" y="106" font-size="11" font-weight="800" fill="#0284c7">• x eksenine simetri: (x, −y) | y eks.: (−x, y)</text>
+      <text x="310" y="128" font-size="11" font-weight="800" fill="#e11d48">• Orijine (180°) simetri: (−x, −y)</text>
+      <text x="310" y="150" font-size="11" font-weight="800" fill="#b45309">• y = x doğrusuna simetri: (y, x)</text>
+      <text x="310" y="174" font-size="11" font-weight="900" fill="#6d28d9">• +90° (saat tersi): (−y, x) | −90°: (y, −x)</text>
+    `, 'Trigonometrik denklemler ve analitik dönüşümler')
   };
 
   /**
@@ -678,6 +1191,290 @@ window.KarZirvesi.Visuals = (function () {
             <text x="316" y="${48 + i*26}" text-anchor="end" font-size="11.5" font-weight="900" fill="#0284c7">${r[1]}</text>
           `).join('')}
         `, title || 'Veri tablosu');
+      }
+      case 'coordGraph': {
+        // Esnek analitik koordinat düzlemi: doğru, mutlak değer (V), parabol, üstel, logaritma, sinüs/kosinüs
+        const {
+          title = 'Fonksiyon Grafiği',
+          xMin = -5, xMax = 5, yMin = -4, yMax = 5,
+          curves = [], // [{ fn: 'line'|'abs'|'quad'|'sin'|'cos'|'exp'|'log', a, b, c, r, k, m, color, dashed, label }]
+          points = [], // [{ x, y, label, color, dx, dy }]
+          xTicks = null, yTicks = null
+        } = spec;
+        const W = 360, H = 196;
+        const padL = 34, padR = 20, padT = 32, padB = 24;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const mapX = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
+        const mapY = (y) => padT + ((yMax - y) / (yMax - yMin)) * ph;
+
+        const ox = mapX(0), oy = mapY(0);
+        let grid = '';
+        const xt = xTicks || Array.from({ length: Math.floor(xMax) - Math.ceil(xMin) + 1 }, (_, i) => Math.ceil(xMin) + i);
+        const yt = yTicks || Array.from({ length: Math.floor(yMax) - Math.ceil(yMin) + 1 }, (_, i) => Math.ceil(yMin) + i);
+        xt.forEach((v) => {
+          const px = mapX(v);
+          grid += `<line x1="${px.toFixed(1)}" y1="${padT}" x2="${px.toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="1"/>`;
+          if (v !== 0 && px > padL + 4 && px < W - padR - 4) {
+            const ly = Math.min(H - padB + 13, Math.max(padT + 12, oy + 14));
+            grid += `<text x="${px.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">${v}</text>`;
+          }
+        });
+        yt.forEach((v) => {
+          const py = mapY(v);
+          grid += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W - padR}" y2="${py.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+          if (v !== 0 && py > padT + 4 && py < H - padB - 4) {
+            const lx = Math.max(padL - 5, Math.min(W - padR - 14, ox - 6));
+            grid += `<text x="${lx.toFixed(1)}" y="${(py + 3).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">${v}</text>`;
+          }
+        });
+
+        const evalCurve = (c, x) => {
+          const a = c.a ?? 1, b = c.b ?? 0, k = c.k ?? 0, r = c.r ?? 0, m = c.m ?? 1;
+          if (c.fn === 'line') return a * x + b;
+          if (c.fn === 'abs') return a * Math.abs(m * x - r) + k;
+          if (c.fn === 'quad') return a * (x - r) * (x - r) + k;
+          if (c.fn === 'sin') return a * Math.sin(m * x + r) + k;
+          if (c.fn === 'cos') return a * Math.cos(m * x + r) + k;
+          if (c.fn === 'exp') return a * Math.pow(b || 2, x - r) + k;
+          if (c.fn === 'log') {
+            const arg = x - r;
+            if (arg <= 0.05) return NaN;
+            return a * (Math.log(arg) / Math.log(b || 2)) + k;
+          }
+          return NaN;
+        };
+
+        let paths = '';
+        curves.forEach((c) => {
+          const segs = [];
+          let curr = [];
+          const steps = 110;
+          for (let i = 0; i <= steps; i++) {
+            const x = xMin + ((xMax - xMin) * i) / steps;
+            const y = evalCurve(c, x);
+            if (!Number.isFinite(y) || y < yMin - 0.35 || y > yMax + 0.35) {
+              if (curr.length > 1) segs.push(curr);
+              curr = [];
+            } else {
+              curr.push(`${mapX(x).toFixed(1)},${mapY(y).toFixed(1)}`);
+            }
+          }
+          if (curr.length > 1) segs.push(curr);
+          segs.forEach((pts) => {
+            paths += `<polyline points="${pts.join(' ')}" fill="none" stroke="${c.color || '#0284c7'}" stroke-width="${c.dashed ? 2 : 2.8}" ${c.dashed ? 'stroke-dasharray="5,4"' : ''}/>`;
+          });
+          if (c.label) {
+            const lx = mapX(c.lx ?? (xMax - 0.9));
+            const ly = mapY(c.ly ?? (yMax - 0.6));
+            paths += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="900" fill="${c.color || '#0284c7'}">${c.label}</text>`;
+          }
+        });
+
+        const ptsSvg = points.map((p) => {
+          const px = mapX(p.x), py = mapY(p.y);
+          return `
+            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.6" fill="${p.color || '#e11d48'}" stroke="#fff" stroke-width="1.4"/>
+            ${p.label ? `<text x="${(px + (p.dx ?? 8)).toFixed(1)}" y="${(py + (p.dy ?? -8)).toFixed(1)}" font-size="10.5" font-weight="900" fill="${p.color || '#e11d48'}">${p.label}</text>` : ''}
+          `;
+        }).join('');
+
+        return wrap(W, H, `
+          <rect width="${W}" height="${H}" rx="12" fill="#f0f9ff"/>
+          <text x="${W / 2}" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+          ${grid}
+          ${oy >= padT && oy <= H - padB ? `<line x1="${padL}" y1="${oy.toFixed(1)}" x2="${W - padR}" y2="${oy.toFixed(1)}" stroke="#0f172a" stroke-width="1.8"/><text x="${W - padR + 7}" y="${(oy + 4).toFixed(1)}" font-size="10.5" font-weight="900" fill="#0f172a">x</text>` : ''}
+          ${ox >= padL && ox <= W - padR ? `<line x1="${ox.toFixed(1)}" y1="${padT}" x2="${ox.toFixed(1)}" y2="${H - padB}" stroke="#0f172a" stroke-width="1.8"/><text x="${(ox + 6).toFixed(1)}" y="${padT + 10}" font-size="10.5" font-weight="900" fill="#0f172a">y</text>` : ''}
+          ${paths}
+          ${ptsSvg}
+        `, title);
+      }
+      case 'rightTriangle': {
+        const { title = 'Dik Üçgen', opp = 'a', adj = 'b', hyp = 'c', angle = 'α', verts = ['A', 'B', 'C'] } = spec;
+        return wrap(360, 166, `
+          <rect width="360" height="166" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <polygon points="74,136 276,136 276,44" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.8"/>
+          <rect x="262" y="122" width="14" height="14" fill="none" stroke="#0c4a6e" stroke-width="2"/>
+          <path d="M 110 136 A 36 36 0 0 0 106 121" fill="none" stroke="#e11d48" stroke-width="2.4"/>
+          <text x="118" y="130" font-size="12.5" font-weight="900" fill="#e11d48">${angle}</text>
+          <text x="62" y="142" font-size="12" font-weight="900" fill="#0f172a">${verts[0]}</text>
+          <text x="284" y="142" font-size="12" font-weight="900" fill="#0f172a">${verts[1]}</text>
+          <text x="284" y="46" font-size="12" font-weight="900" fill="#0f172a">${verts[2]}</text>
+          <text x="176" y="154" text-anchor="middle" font-size="12.5" font-weight="900" fill="#059669">${adj}</text>
+          <text x="290" y="94" font-size="12.5" font-weight="900" fill="#e11d48">${opp}</text>
+          <text x="158" y="78" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0284c7">${hyp}</text>
+        `, title);
+      }
+      case 'obliqueTriangle': {
+        const {
+          title = 'Üçgen', left = '', right = '', base = '',
+          topAngle = '', leftAngle = '', rightAngle = '',
+          cevian = null // { label, baseLeft, baseRight, type: 'bisector'|'median'|'line' }
+        } = spec;
+        const ax = 172, ay = 40, bx = 66, by = 136, cx = 294, cy = 136;
+        const dx = 166, dy = 136;
+        return wrap(360, 168, `
+          <rect width="360" height="168" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.6"/>
+          ${cevian ? `<line x1="${ax}" y1="${ay}" x2="${dx}" y2="${dy}" stroke="#e11d48" stroke-width="2.4" ${cevian.dashed ? 'stroke-dasharray="5,3"' : ''}/>` : ''}
+          <text x="${ax}" y="${ay - 7}" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">A</text>
+          <text x="${bx - 12}" y="${by + 4}" font-size="12" font-weight="900" fill="#0f172a">B</text>
+          <text x="${cx + 8}" y="${cy + 4}" font-size="12" font-weight="900" fill="#0f172a">C</text>
+          ${cevian ? `<text x="${dx}" y="${dy + 14}" text-anchor="middle" font-size="11" font-weight="900" fill="#e11d48">D</text>` : ''}
+          ${left ? `<text x="104" y="84" text-anchor="end" font-size="12" font-weight="900" fill="#0c4a6e">${left}</text>` : ''}
+          ${right ? `<text x="246" y="84" font-size="12" font-weight="900" fill="#0c4a6e">${right}</text>` : ''}
+          ${base && !cevian ? `<text x="180" y="155" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">${base}</text>` : ''}
+          ${cevian && cevian.baseLeft ? `<text x="116" y="154" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">${cevian.baseLeft}</text>` : ''}
+          ${cevian && cevian.baseRight ? `<text x="230" y="154" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">${cevian.baseRight}</text>` : ''}
+          ${cevian && cevian.label ? `<text x="176" y="102" font-size="11.5" font-weight="900" fill="#e11d48">${cevian.label}</text>` : ''}
+          ${topAngle ? `<text x="${ax}" y="${ay + 22}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#e11d48">${topAngle}</text>` : ''}
+          ${leftAngle ? `<text x="${bx + 24}" y="${by - 8}" font-size="11.5" font-weight="900" fill="#e11d48">${leftAngle}</text>` : ''}
+          ${rightAngle ? `<text x="${cx - 32}" y="${cy - 8}" font-size="11.5" font-weight="900" fill="#e11d48">${rightAngle}</text>` : ''}
+        `, title);
+      }
+      case 'quadShape': {
+        const { variant = 'trapezoid', title = 'Dörtgen', labels = {} } = spec;
+        if (variant === 'trapezoid') {
+          return wrap(360, 162, `
+            <rect width="360" height="162" rx="12" fill="#f0f9ff"/>
+            <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+            <polygon points="118,46 242,46 286,132 74,132" fill="#bae6fd" stroke="#0284c7" stroke-width="2.6"/>
+            <line x1="118" y1="46" x2="118" y2="132" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="180" y="39" text-anchor="middle" font-size="12" font-weight="900" fill="#0c4a6e">${labels.top || 'c'}</text>
+            <text x="180" y="150" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">${labels.bottom || 'a'}</text>
+            <text x="126" y="94" font-size="12" font-weight="900" fill="#e11d48">${labels.h || 'h'}</text>
+            ${labels.left ? `<text x="82" y="88" text-anchor="end" font-size="11.5" font-weight="800" fill="#334155">${labels.left}</text>` : ''}
+            ${labels.right ? `<text x="276" y="88" font-size="11.5" font-weight="800" fill="#334155">${labels.right}</text>` : ''}
+          `, title);
+        }
+        if (variant === 'rhombus') {
+          return wrap(360, 162, `
+            <rect width="360" height="162" rx="12" fill="#f0f9ff"/>
+            <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+            <polygon points="180,38 278,92 180,146 82,92" fill="#fef3c7" stroke="#d97706" stroke-width="2.6"/>
+            <line x1="180" y1="38" x2="180" y2="146" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="82" y1="92" x2="278" y2="92" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+            <rect x="180" y="80" width="11" height="11" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="234" y="60" font-size="12" font-weight="900" fill="#b45309">${labels.side || ''}</text>
+            <text x="136" y="86" font-size="11.5" font-weight="900" fill="#0284c7">${labels.d1 || ''}</text>
+            <text x="192" y="120" font-size="11.5" font-weight="900" fill="#e11d48">${labels.d2 || ''}</text>
+          `, title);
+        }
+        if (variant === 'orthQuad') {
+          return wrap(360, 162, `
+            <rect width="360" height="162" rx="12" fill="#f0f9ff"/>
+            <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+            <polygon points="168,38 278,94 168,146 82,94" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.6"/>
+            <line x1="168" y1="38" x2="168" y2="146" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="82" y1="94" x2="278" y2="94" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+            <rect x="168" y="82" width="11" height="11" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="114" y="62" font-size="12.5" font-weight="900" fill="#0c4a6e">${labels.a || 'a'}</text>
+            <text x="234" y="62" font-size="12.5" font-weight="900" fill="#0c4a6e">${labels.b || 'b'}</text>
+            <text x="234" y="132" font-size="12.5" font-weight="900" fill="#0c4a6e">${labels.c || 'c'}</text>
+            <text x="114" y="132" font-size="12.5" font-weight="900" fill="#e11d48">${labels.d || 'x'}</text>
+          `, title);
+        }
+        // rectGrid: birim kareli ızgarada açı (12. sınıf tan(a+b) soruları için!)
+        const cols = spec.cols || 4, rows = spec.rows || 3, cell = 32;
+        const ox = (360 - cols * cell) / 2, oy = 38;
+        let cells = '';
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            cells += `<rect x="${ox + c * cell}" y="${oy + r * cell}" width="${cell}" height="${cell}" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>`;
+          }
+        }
+        const segs = (spec.lines || []).map((ln) =>
+          `<line x1="${ox + ln[0] * cell}" y1="${oy + ln[1] * cell}" x2="${ox + ln[2] * cell}" y2="${oy + ln[3] * cell}" stroke="${ln[4] || '#e11d48'}" stroke-width="2.8"/>`
+        ).join('');
+        const texts = (spec.marks || []).map((m) =>
+          `<text x="${ox + m.x * cell}" y="${oy + m.y * cell}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${m.color || '#0284c7'}">${m.t}</text>`
+        ).join('');
+        return wrap(360, oy + rows * cell + 22, `
+          <rect width="360" height="${oy + rows * cell + 22}" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          ${cells}${segs}${texts}
+        `, title);
+      }
+      case 'scatterPlot': {
+        const { title = 'Saçılım Grafiği', xLabel = 'x', yLabel = 'y', pts = [], trend = null, outlier = null } = spec;
+        const x0 = 48, x1 = 330, y0 = 136, y1 = 36;
+        const sx = (v) => x0 + (v / 10) * (x1 - x0);
+        const sy = (v) => y0 - (v / 10) * (y0 - y1);
+        return wrap(360, 168, `
+          <rect width="360" height="168" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y0 - y1}" fill="#fff" stroke="#cbd5e1"/>
+          <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#334155" stroke-width="2"/>
+          <line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="#334155" stroke-width="2"/>
+          ${trend ? `<line x1="${sx(trend[0]).toFixed(1)}" y1="${sy(trend[1]).toFixed(1)}" x2="${sx(trend[2]).toFixed(1)}" y2="${sy(trend[3]).toFixed(1)}" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3"/>` : ''}
+          ${pts.map(([x, y]) => `<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="4.2" fill="#0284c7"/>`).join('')}
+          ${outlier ? `<circle cx="${sx(outlier[0]).toFixed(1)}" cy="${sy(outlier[1]).toFixed(1)}" r="5.5" fill="#e11d48" stroke="#fff" stroke-width="1.5"/><text x="${(sx(outlier[0]) + 8).toFixed(1)}" y="${(sy(outlier[1]) + 4).toFixed(1)}" font-size="10.5" font-weight="900" fill="#e11d48">${outlier[2] || 'K'}</text>` : ''}
+          <text x="${(x0 + x1) / 2}" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">${xLabel}</text>
+          <text x="18" y="${(y0 + y1) / 2}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155" transform="rotate(-90 18 ${(y0 + y1) / 2})">${yLabel}</text>
+        `, title);
+      }
+      case 'twoWayTable': {
+        const { title = 'Çift Yönlü Tablo', headers = [], rows = [] } = spec;
+        const cols = headers.length;
+        const W = 360, tableW = 324, ox = 18, rowH = 27;
+        const colW = tableW / cols;
+        const H = 40 + (rows.length + 1) * rowH + 10;
+        return wrap(W, H, `
+          <rect width="${W}" height="${H}" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <rect x="${ox}" y="30" width="${tableW}" height="${rowH}" rx="5" fill="#0284c7"/>
+          ${headers.map((h, i) => `<text x="${(ox + i * colW + colW / 2).toFixed(1)}" y="48" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">${h}</text>`).join('')}
+          ${rows.map((r, ri) => `
+            <rect x="${ox}" y="${30 + (ri + 1) * rowH}" width="${tableW}" height="${rowH}" fill="${ri === rows.length - 1 ? '#e0f2fe' : (ri % 2 === 0 ? '#ffffff' : '#f8fafc')}" stroke="#cbd5e1" stroke-width="0.9"/>
+            ${r.map((cell, ci) => `<text x="${(ox + ci * colW + colW / 2).toFixed(1)}" y="${48 + (ri + 1) * rowH}" text-anchor="middle" font-size="11" font-weight="${ci === 0 || ri === rows.length - 1 ? '900' : '700'}" fill="${ci === cols - 1 ? '#e11d48' : '#0f172a'}">${cell}</text>`).join('')}
+          `).join('')}
+        `, title);
+      }
+      case 'intervalLine': {
+        const { title = 'Aralık Gösterimi', min = -4, max = 6, segs = [] } = spec;
+        // segs: [{ from, to, leftClosed, rightClosed, color, label }]
+        const x1 = 36, x2 = 324, y = 76;
+        const map = (v) => x1 + ((v - min) / (max - min)) * (x2 - x1);
+        return wrap(360, 126, `
+          <rect width="360" height="126" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <line x1="22" y1="${y}" x2="338" y2="${y}" stroke="#334155" stroke-width="2.2"/>
+          <polygon points="342,${y} 333,${y - 5} 333,${y + 5}" fill="#334155"/>
+          <polygon points="18,${y} 27,${y - 5} 27,${y + 5}" fill="#334155"/>
+          ${segs.map((s) => {
+            const sx1 = s.from === -Infinity ? 26 : map(s.from);
+            const sx2 = s.to === Infinity ? 334 : map(s.to);
+            const col = s.color || '#0284c7';
+            return `
+              <line x1="${sx1.toFixed(1)}" y1="${y}" x2="${sx2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="6"/>
+              ${s.from !== -Infinity ? `<circle cx="${sx1.toFixed(1)}" cy="${y}" r="5.5" fill="${s.leftClosed ? col : '#fff'}" stroke="${col}" stroke-width="2.4"/><text x="${sx1.toFixed(1)}" y="${y + 24}" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">${s.from}</text>` : ''}
+              ${s.to !== Infinity ? `<circle cx="${sx2.toFixed(1)}" cy="${y}" r="5.5" fill="${s.rightClosed ? col : '#fff'}" stroke="${col}" stroke-width="2.4"/><text x="${sx2.toFixed(1)}" y="${y + 24}" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">${s.to}</text>` : ''}
+              ${s.label ? `<text x="${((sx1 + sx2) / 2).toFixed(1)}" y="${y - 16}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${col}">${s.label}</text>` : ''}
+            `;
+          }).join('')}
+        `, title);
+      }
+      case 'unitCircle': {
+        const { title = 'Birim Çember', deg = 60, pointLabel = 'P(cos α, sin α)' } = spec;
+        const cx = 180, cy = 96, r = 56;
+        const rad = (deg * Math.PI) / 180;
+        const px = cx + r * Math.cos(rad);
+        const py = cy - r * Math.sin(rad);
+        return wrap(360, 174, `
+          <rect width="360" height="174" rx="12" fill="#f0f9ff"/>
+          <text x="180" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">${title}</text>
+          <line x1="92" y1="${cy}" x2="268" y2="${cy}" stroke="#334155" stroke-width="1.6"/>
+          <line x1="${cx}" y1="30" x2="${cx}" y2="162" stroke="#334155" stroke-width="1.6"/>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(56,189,248,0.12)" stroke="#0284c7" stroke-width="2.4"/>
+          <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#e11d48" stroke-width="2.6"/>
+          <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${cy}" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.8" fill="#e11d48"/>
+          <text x="${(px + (px >= cx ? 10 : -10)).toFixed(1)}" y="${(py - 8).toFixed(1)}" text-anchor="${px >= cx ? 'start' : 'end'}" font-size="11" font-weight="900" fill="#e11d48">${pointLabel}</text>
+          <text x="244" y="${cy + 14}" font-size="10.5" font-weight="800" fill="#475569">1</text>
+          <text x="${cx + 6}" y="42" font-size="10.5" font-weight="800" fill="#475569">1</text>
+        `, title);
       }
       default:
         return '';

@@ -88,6 +88,14 @@ body.playing-3d {
   margin: 0 1px;
 }
 
+.m-rad-deg {
+  font-size: 0.62em;
+  font-weight: 900;
+  vertical-align: super;
+  margin-right: -2px;
+  line-height: 0;
+}
+
 .m-rad-sign {
   font-size: 1.08em;
   margin-right: -1px;
@@ -400,6 +408,76 @@ body.playing-3d #canvas-3d {
   font-size: 0.84rem;
   font-weight: 800;
   color: var(--sky-primary);
+}
+
+/* Kademe Seçici (Ortaokul 5–8 | Lise 9–12) */
+.level-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 6px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: #e2e8f0;
+  border: 1.5px solid #cbd5e1;
+}
+
+.level-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.level-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sky-deep);
+}
+
+.level-tab.active {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 0 #082f49, 0 8px 18px rgba(2, 132, 199, 0.28);
+}
+
+.level-tab[data-level="high"].active {
+  background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 0 #312e81, 0 8px 18px rgba(99, 102, 241, 0.3);
+}
+
+.level-tab-ico {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.level-tab-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.18;
+}
+
+.level-tab-text strong {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: inherit;
+}
+
+.level-tab-text small {
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.88;
+  color: inherit;
+  white-space: nowrap;
 }
 
 /* Sınıf Seçim Izgarası — Renkli 3D Dokunsal Oyun Kartları */
@@ -1699,9 +1777,15 @@ body.playing-3d #canvas-3d {
   .hero-lead { font-size: 0.8rem; line-height: 1.35; margin-bottom: 6px; }
   .meta-chip { font-size: 0.69rem; padding: 3px 8px; }
 
-  .section-heading-row { margin-bottom: 10px; }
-  .section-heading-row h2 { font-size: 1.05rem; }
-  .stats-mini { font-size: 0.74rem; }
+  .section-heading-row { margin-bottom: 8px; }
+  .section-heading-row h2 { font-size: 1.02rem; }
+  .stats-mini { font-size: 0.72rem; }
+
+  .level-switcher { padding: 4px; gap: 6px; margin-bottom: 10px; border-radius: 14px; }
+  .level-tab { padding: 8px 8px; gap: 7px; border-radius: 11px; }
+  .level-tab-ico { font-size: 1.15rem; }
+  .level-tab-text strong { font-size: 0.88rem; }
+  .level-tab-text small { font-size: 0.65rem; }
 
   .grade-grid { gap: 10px; }
   .grade-card { padding: 13px 12px 12px; border-radius: 16px; }
