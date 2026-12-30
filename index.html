@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="description" content="5, 6, 7. Sınıf Türkiye Yüzyılı Maarif Modeli ve 8. Sınıf Mevcut Müfredat 1. Dönem 2. Ortak Yazılı için 3D Kış Aksiyon Matematik Oyunu ve Görselli Çalışma Uygulaması. Hazırlayan: Yıldıray Hoca.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kar Zirvesi 3D">
+
+  <title>Kar Zirvesi 3D · Ortaokul Matematik 1. Dönem 2. Yazılı Kampı</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Canlı 3D Kış Dünyası (Arka Plan, Vitrin Önizleme & Oyun Alanı) -->
+  <div id="canvas-3d" aria-hidden="true"></div>
+
+  <!-- Üst Gezinme Çubuğu (Menü Ekranlarında) -->
+  <header id="top-bar" class="top-bar">
+    <button id="btn-brand-home" class="brand-btn" type="button" aria-label="Ana Sayfaya Dön">
+      <img src="./icons/icon-192.png" alt="Kar Zirvesi 3D Logo" class="brand-logo">
+      <div class="brand-text">
+        <span class="brand-title">Kar Zirvesi 3D</span>
+        <span class="brand-sub">1. Dönem 2. Yazılı Matematik</span>
+      </div>
+    </button>
+
+    <div class="top-actions">
+      <button id="btn-open-guide" class="icon-pill" type="button" title="Kullanım Kılavuzu">
+        <span class="pill-ico">📖</span><span class="pill-lbl">Kılavuz</span>
+      </button>
+      <button id="btn-install-pwa" class="icon-pill accent-pill" type="button" title="Ana Ekrana Ekle">
+        <span class="pill-ico">📲</span><span class="pill-lbl">Yükle</span>
+      </button>
+      <button id="btn-toggle-music" class="icon-pill" type="button" aria-label="Müziği Aç veya Kapat" title="Müzik">
+        <span class="pill-ico">🎵</span>
+      </button>
+      <button id="btn-toggle-sfx" class="icon-pill" type="button" aria-label="Ses Efektlerini Aç veya Kapat" title="Ses Efektleri">
+        <span class="pill-ico">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ANA UYGULAMA EKRANLARI -->
+  <main id="app-shell" class="app-shell">
+
+    <!-- 1. EKRAN: ANA SAYFA & SINIF SEÇİMİ -->
+    <section id="view-home" class="view active" aria-labelledby="home-heading">
+      <div class="hero-card">
+        <div class="hero-top">
+          <img src="./icons/icon-512.png" alt="Kar Zirvesi 3D Amblemi" class="hero-emblem">
+          <div class="hero-copy">
+            <h1 id="home-heading">Kar Zirvesi Matematik 3D</h1>
+            <p class="hero-lead">
+              2026–2027 <strong>1. Dönem 2. Ortak Yazılı</strong> için özel tasarlandı!
+              5, 6 ve 7. sınıflar <strong>Türkiye Yüzyılı Maarif Modeli</strong>, 8. sınıflar
+              <strong>Mevcut Müfredat (LGS)</strong> konularıyla hem şekilli ders notlarını çalış hem 3D kış yarışında zirveye çık.
+            </p>
+            <div class="hero-meta-row">
+              <span class="meta-chip">⛷️ 4 Farklı 3D Kış Senaryosu</span>
+              <span class="meta-chip">📐 Şekilli Ders Notları &amp; 60 Çözümlü Örnek</span>
+              <span class="meta-chip">📱 Dikey &amp; Yatay · İnternetsiz (PWA)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading-row">
+          <h2>1. Adım: Sınıfını Seç</h2>
+          <span id="home-stats-summary" class="stats-mini"></span>
+        </div>
+        <div id="grade-grid" class="grade-grid"></div>
+      </div>
+
+      <!-- Ana Sayfada Her Zaman Görünür Kullanım Kılavuzu Özeti & Hazırlayan Bilgisi -->
+      <article class="guide-inline-card" aria-label="Kullanım Kılavuzu ve Hazırlayan Bilgisi">
+        <div class="guide-inline-head">
+          <div>
+            <h2>📖 Kullanım Kılavuzu</h2>
+            <p class="guide-sub">Uygulamayı PC, tablet ve telefonda en verimli şekilde kullanmak için 4 adım</p>
+          </div>
+          <button id="btn-full-guide-inline" class="btn-secondary-sm" type="button">Detaylı Kılavuzu Aç</button>
+        </div>
+
+        <div class="guide-steps-grid">
+          <div class="guide-step">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Sınıf ve Konu Seç</strong>
+              <p>Sınıfını seç, yazılıda çıkacak konulardan çalışmak istediklerini işaretle.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Şekilli Çalışma Ekranı</strong>
+              <p>MEB kazanımlarını, formülleri, tuzak uyarılarını, yakınlaştırılabilir SVG şekilleri ve 3’er çözümlü örneği incele.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">3</span>
+            <div>
+              <strong>3D Kış Oyununa Gir</strong>
+              <p>Kayak, Kızak, Kartopu Savaşı veya Dağ Tırmanışı ile kış tarzını seç! Altın Soru Kapılarında soruları çözerek Turbo Hız ve Buz Kalkanı kazan.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">4</span>
+            <div>
+              <strong>Dikey/Yatay &amp; İnternetsiz Oyna</strong>
+              <p>Mobil tarayıcıda <em>Ana Ekrana Ekle</em> diyerek uygulama gibi kur; dikey veya yatay ekranda internetsiz çalış!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-banner">
+          <div class="author-badge">🏅 Hazırlayan: <strong>Yıldıray Hoca</strong></div>
+          <span class="author-note">Tüm ortaokul öğrencilerimize 1. Dönem 2. Ortak Yazılı sınavında başarılar dilerim!</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. EKRAN: KONU SEÇİMİ -->
+    <section id="view-topics" class="view" aria-labelledby="topics-heading">
+      <div class="panel-card">
+        <div class="panel-header">
+          <button id="btn-back-home" class="btn-back" type="button">← Sınıflar</button>
+          <div>
+            <span id="topics-model-tag" class="curriculum-tag"></span>
+            <h2 id="topics-heading">Konu Seçimi</h2>
+          </div>
+        </div>
+
+        <p class="panel-desc">
+          Çalışmak veya 3D oyunda yarışmak istediğin konu ya da konuları seç. İster önce görselli konu anlatımına geç, ister doğrudan 3D kış aksiyonuna başla!
+        </p>
+
+        <div class="topic-toolbar">
+          <button id="btn-select-all" class="btn-outline-sm" type="button">✓ Tümünü Seç</button>
+          <button id="btn-clear-all" class="btn-outline-sm" type="button">✕ Temizle</button>
+          <span id="selected-count-badge" class="count-badge">0 konu seçili</span>
+        </div>
+
+        <div id="topic-list" class="topic-list"></div>
+
+        <div class="action-bar sticky-bar">
+          <button id="btn-go-study" class="btn-primary-alt" type="button">
+            📚 Çalışma Ekranına Geç
+            <small>Ders Notları · Formüller · Çözümlü Örnekler</small>
+          </button>
+          <button id="btn-go-setup" class="btn-primary" type="button">
+            🎿 Direkt 3D Oyuna Başla!
+            <small>Kayak · Kızak · Kartopu · Tırmanış</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EKRAN: GÖRSELLİ ÇALIŞMA VE ÇÖZÜMLÜ ÖRNEKLER -->
+    <section id="view-study" class="view" aria-labelledby="study-heading">
+      <div class="panel-card study-panel">
+        <div class="panel-header">
+          <button id="btn-study-back" class="btn-back" type="button">← Konular</button>
+          <div>
+            <span id="study-grade-tag" class="curriculum-tag"></span>
+            <h2 id="study-heading">Görselli Çalışma Ekranı</h2>
+          </div>
+          <button id="btn-study-to-game" class="btn-primary-sm" type="button">🎮 3D Oyuna Geç</button>
+        </div>
+
+        <div id="study-tabs" class="study-tabs" role="tablist"></div>
+        <div id="study-content" class="study-content"></div>
+
+        <div class="study-footer-cta">
+          <button id="btn-study-prev" class="btn-outline-sm" type="button">← Önceki Konu</button>
+          <button id="btn-study-play-bottom" class="btn-primary" type="button">🚀 Hazırım! 3D Oyunda Test Et</button>
+          <button id="btn-study-next" class="btn-outline-sm" type="button">Sonraki Konu →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EKRAN: 3D OYUN SENARYO VE KIŞ TARZI SEÇİMİ -->
+    <section id="view-setup" class="view" aria-labelledby="setup-heading">
+      <!-- Canlı 3D Karakter Vitrin Penceresi (arka plandaki dönen 3D sporcuyu gösterir) -->
+      <div class="preview-stage-banner" aria-live="polite">
+        <span class="preview-pill">✨ Canlı 3D Sporcu Önizlemesi</span>
+        <span id="preview-active-label" class="preview-label">⚡ Buz Şimşeği · Alplerde Kayak Slalom</span>
+      </div>
+
+      <div class="panel-card setup-card">
+        <div class="panel-header">
+          <button id="btn-setup-back" class="btn-back" type="button">← Konular</button>
+          <div>
+            <span id="setup-topic-summary" class="curriculum-tag"></span>
+            <h2 id="setup-heading">3D Kış Maceranı Hazırla</h2>
+          </div>
+        </div>
+
+        <div class="setup-block">
+          <h3>🏔️ Kış Senaryosu Seç</h3>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </div>
+
+        <div class="setup-block">
+          <h3>🧥 Kış Sporu Tarzını / Takımını Seç</h3>
+          <div id="style-grid" class="character-grid"></div>
+        </div>
+
+        <div class="setup-block">
+          <h3>🏆 Yarışma Uzunluğu (Soru Kapısı Sayısı)</h3>
+          <div id="length-grid" class="length-grid">
+            <button class="length-btn" data-count="5" type="button"><strong>5 Soru</strong><span>Hızlı Isınma</span></button>
+            <button class="length-btn selected" data-count="8" type="button"><strong>8 Soru</strong><span>Ortak Yazılı Provası</span></button>
+            <button class="length-btn" data-count="12" type="button"><strong>12 Soru</strong><span>Zirve Maratonu</span></button>
+          </div>
+        </div>
+
+        <div class="setup-controls-hint">
+          <span><strong>PC:</strong> ← / → veya A / D (Şerit) · Boşluk / ↑ (Zıpla / Kartopu At) · ESC (Duraklat)</span>
+          <span><strong>Telefon &amp; Tablet:</strong> Kaydır veya Alt Dokunmatik Tuşları Kullan · Üstten Duraklat / Ana Sayfa</span>
+        </div>
+
+        <div class="action-bar">
+          <button id="btn-setup-study" class="btn-secondary-lg" type="button">📚 Önce Konuları Tekrar Et</button>
+          <button id="btn-launch-3d" class="btn-primary btn-launch" type="button">🚀 3D Yarışı Başlat!</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. EKRAN: CANLI 3D OYUN HUD VE KONTROLLERİ (Dikey & Yatay Uyumlu) -->
+  <div id="game-hud" class="game-hud hidden" aria-label="Oyun Bilgi ve Kontrol Paneli">
+    <div class="hud-top">
+      <div class="hud-group">
+        <div class="hud-pill hud-score"><span class="hud-lbl">SKOR</span><strong id="hud-score">0</strong></div>
+        <div class="hud-pill"><span class="hud-lbl" id="hud-dist-lbl">MESAFE</span><strong id="hud-dist">0 m</strong></div>
+        <div class="hud-pill hud-gate"><span class="hud-lbl">SORU</span><strong id="hud-q-progress">0/8</strong></div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div id="hud-hearts" class="hud-pill hud-hearts" aria-label="Kalan Can">❤️❤️❤️</div>
+        <div id="hud-combo" class="hud-pill hud-combo hidden">🔥 x2</div>
+        <button id="btn-hud-music" class="hud-ctrl-btn" type="button" title="Müzik Aç/Kapat" aria-label="Müzik">🎵</button>
+        <button id="btn-hud-sfx" class="hud-ctrl-btn" type="button" title="Ses Efektleri" aria-label="Ses Efektleri">🔊</button>
+        <button id="btn-hud-pause" class="hud-ctrl-btn hud-ctrl-labeled" type="button" title="Duraklat / Menü">
+          <span>⏸</span><span class="hud-btn-txt">Dur</span>
+        </button>
+        <button id="btn-hud-home" class="hud-ctrl-btn hud-ctrl-labeled hud-ctrl-exit" type="button" title="Ana Sayfa / Çıkış">
+          <span>🏠</span><span class="hud-btn-txt">Çık</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="hud-banner" class="hud-banner hidden">⚡ TURBO HIZ &amp; BUZ KALKANI AKTİF!</div>
+
+    <!-- Dikeyde ortalı, yatay mobilde sol-sağ konsol düzenine geçen dokunmatik kontroller -->
+    <div class="hud-bottom">
+      <div class="touch-controls">
+        <div class="touch-dir-group">
+          <button id="btn-touch-left" class="touch-btn" type="button" aria-label="Sola Geç">◀</button>
+          <button id="btn-touch-right" class="touch-btn" type="button" aria-label="Sağa Geç">▶</button>
+        </div>
+        <button id="btn-touch-action" class="touch-btn touch-action" type="button">ZIPLA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SORU MÜCADELESİ MODAL (3D Oyun İçi Altın Soru Kapısı) -->
+  <div id="quiz-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-q-text">
+    <div class="modal-card quiz-card">
+      <div class="quiz-header">
+        <span id="quiz-topic-badge" class="quiz-badge">Konu</span>
+        <div class="quiz-header-right">
+          <span id="quiz-step-badge" class="quiz-step">Soru 1 / 8</span>
+          <button id="btn-quiz-menu" class="quiz-exit-chip" type="button" title="Duraklat veya Çık">⏸ Menü</button>
+        </div>
+      </div>
+
+      <div id="quiz-visual" class="quiz-visual hidden"></div>
+      <h3 id="quiz-q-text" class="quiz-question"></h3>
+
+      <div id="quiz-options" class="quiz-options"></div>
+
+      <div class="quiz-tools-row">
+        <button id="btn-quiz-hint" class="btn-hint" type="button">💡 İpucu / Formül Gör</button>
+      </div>
+      <div id="quiz-hint-box" class="quiz-hint-box hidden"></div>
+
+      <div id="quiz-feedback" class="quiz-feedback hidden">
+        <div id="quiz-feedback-title" class="feedback-title"></div>
+        <p id="quiz-feedback-explain" class="feedback-explain"></p>
+        <button id="btn-quiz-continue" class="btn-primary" type="button">🎿 Yarışa Devam Et →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DURAKLATMA & MOBİL KONTROL MODALI -->
+  <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Oyun Menüsü">
+    <div class="modal-card small-modal">
+      <h2>⏸️ Oyun Duraklatıldı</h2>
+      <p>Kısa bir mola! İstediğin seçeneği kullanarak devam edebilir, yeniden başlayabilir veya ders notlarına dönebilirsin.</p>
+      <div class="modal-stack-btns">
+        <button id="btn-resume-game" class="btn-primary" type="button">▶ Oyuna Devam Et</button>
+        <button id="btn-restart-game" class="btn-secondary-lg" type="button">🔄 Yeniden Başlat</button>
+        <button id="btn-pause-setup" class="btn-secondary-lg" type="button">🏔️ Senaryo &amp; Tarz Değiştir</button>
+        <button id="btn-pause-study" class="btn-outline-sm" type="button">📚 Konu Notlarına Bak</button>
+        <button id="btn-quit-game" class="btn-outline-danger" type="button">🏠 Ana Sayfaya Çık</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OYUN SONU YAZILI KARNESİ MODALI -->
+  <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Yazılı Hazırlık Karnesi">
+    <div class="modal-card result-card">
+      <div id="result-trophy" class="result-trophy">🏆</div>
+      <h2 id="result-title">Zirveye Ulaştın!</h2>
+      <div id="result-stars" class="result-stars">⭐⭐⭐</div>
+
+      <div class="result-stats-grid">
+        <div class="stat-box"><span class="stat-k">Toplam Skor</span><strong id="res-score">0</strong></div>
+        <div class="stat-box"><span class="stat-k">Doğru Oranı</span><strong id="res-accuracy">%0</strong></div>
+        <div class="stat-box"><span class="stat-k">Mesafe / İrtifa</span><strong id="res-dist">0 m</strong></div>
+        <div class="stat-box"><span class="stat-k">Doğru / Toplam</span><strong id="res-correct">0/0</strong></div>
+      </div>
+
+      <div id="result-topic-breakdown" class="result-breakdown"></div>
+
+      <div class="result-actions">
+        <button id="btn-replay" class="btn-primary" type="button">🔄 Tekrar Oyna</button>
+        <button id="btn-res-study" class="btn-secondary-lg" type="button">📚 Eksik Konuları Çalış</button>
+        <button id="btn-res-home" class="btn-outline-sm" type="button">🏠 Ana Sayfa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ŞEKİL / DİYAGRAM YAKINLAŞTIRMA MODALI (Dikey Telefonlar İçin) -->
+  <div id="zoom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Şekli Yakından İncele">
+    <div class="modal-card zoom-modal-card">
+      <div class="zoom-top">
+        <strong>🔍 Şekli Yakından İncele</strong>
+        <button id="btn-close-zoom" class="close-x" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div id="zoom-body" class="zoom-body"></div>
+    </div>
+  </div>
+
+  <!-- DETAYLI KULLANIM KILAVUZU & HAZIRLAYAN MODALI -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-card guide-modal-card">
+      <div class="guide-modal-top">
+        <img src="./icons/icon-192.png" alt="Logo" class="guide-modal-logo">
+        <div>
+          <h2 id="guide-modal-title">Kar Zirvesi 3D · Kullanım Kılavuzu</h2>
+          <p class="guide-modal-sub">Ortaokul 5-6-7-8. Sınıf Matematik · 1. Dönem 2. Ortak Yazılı</p>
+        </div>
+        <button id="btn-close-guide-x" class="close-x" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="guide-modal-body">
+        <div class="guide-section">
+          <h3>🎯 Bu Uygulama Ne İşe Yarar?</h3>
+          <p>
+            MEB 2026–2027 <strong>1. Dönem 2. Ortak Yazılı</strong> konu-soru dağılımına tam uyumlu olarak hazırlanmıştır.
+            <strong>5, 6 ve 7. sınıflar</strong> güncel <em>Türkiye Yüzyılı Maarif Modeli</em> öğrenme çıktılarını,
+            <strong>8. sınıflar</strong> ise <em>Mevcut Müfredat (LGS)</em> kazanımlarını kapsar.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h3>🗺️ Nasıl Kullanılır?</h3>
+          <ol class="guide-list">
+            <li><strong>Sınıfını Seç:</strong> Ana sayfadan 5, 6, 7 veya 8. sınıf kartına tıkla.</li>
+            <li><strong>Konularını İşaretle:</strong> Tek bir konuya odaklanabilir veya tüm yazılı konularını birlikte seçebilirsin.</li>
+            <li><strong>Şekilli Çalışma Ekranı:</strong> Her konunun MEB kazanımlarını, formüllerini, <em>Sık Yapılan Hatalar</em> uyarısını, yakınlaştırılabilir SVG şekillerini ve 3’er adım adım çözümlü yazılı örneğini incele.</li>
+            <li><strong>3D Kış Aksiyon Oyunu:</strong> Kayak Slalom, Buzul Kızak, Kartopu Savaşı veya Zirve Dağ Tırmanışı senaryosunu ve 4 kış tarzından (<em>Buz Şimşeği, Kızıl Zirve, Kutup Kaşifi, Zümrüt Fırtına</em>) dilediğini seç.</li>
+            <li><strong>Altın Soru Kapıları:</strong> Parkurda karşına çıkan altın kapılardan geçtiğinde seçtiğin konulardan şekilli yazılı soruları açılır. Doğru bildiğinde <strong>Turbo Hız, Buz Kalkanı ve Kombo Puan</strong> kazanırsın!</li>
+          </ol>
+        </div>
+
+        <div class="guide-section">
+          <h3>🕹️ Kontroller (PC, Tablet &amp; Telefon — Dikey / Yatay)</h3>
+          <ul class="guide-list">
+            <li><strong>Bilgisayar:</strong> <code>←</code> / <code>→</code> (veya <code>A</code> / <code>D</code>) ile şerit değiştir, <code>Boşluk</code> / <code>↑</code> / <code>W</code> ile zıpla veya kartopu at, <code>ESC</code> ile duraklat.</li>
+            <li><strong>Telefon &amp; Tablet:</strong> Dikey veya yatay ekranda kaydır ya da dokunmatik yön/aksiyon tuşlarını kullan; sağ üstteki <strong>Dur</strong> ve <strong>Çık</strong> butonlarıyla her an mola verip ana sayfaya dönebilirsin.</li>
+            <li><strong>Şekilleri Büyütme:</strong> Ders notlarındaki veya sorulardaki herhangi bir şekle dokunarak tam ekran yakından inceleyebilirsin.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h3>📲 Telefona Uygulama Gibi Kurma (İnternetsiz Çalışma)</h3>
+          <ul class="guide-list">
+            <li><strong>Android (Chrome):</strong> Sağ üstten <em>⋮ Menü → Ana ekrana ekle / Uygulamayı yükle</em> (veya üst bardaki <strong>Yükle</strong> butonu).</li>
+            <li><strong>iPhone / iPad (Safari):</strong> Alt bardaki <em>Paylaş (⬆) → Ana Ekrana Ekle</em>.</li>
+            <li>Bir kez açıldıktan sonra tüm 3D grafikler, müzikler ve 160 soru <strong>internetsiz</strong> çalışır!</li>
+          </ul>
+        </div>
+
+        <div class="guide-author-box">
+          <div class="guide-author-title">🏅 Hazırlayan: Yıldıray Hoca</div>
+          <p>Matematik öğrenmeyi eğlenceli, görsel ve akıcı hâle getirmek için sevgiyle hazırlandı. 1. Dönem 2. Ortak Yazılıda tüm öğrencilerimize üstün başarılar!</p>
+        </div>
+      </div>
+
+      <div class="guide-modal-footer">
+        <button id="btn-guide-ok" class="btn-primary" type="button">🚀 Anladım, Hemen Başlayalım!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA YÜKLEME BİLGİ MODALI -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Ana Ekrana Ekle">
+    <div class="modal-card small-modal">
+      <h2>📲 Uygulama Gibi Yükle</h2>
+      <p id="install-modal-text">
+        Bu oyunu telefonuna veya tabletine kurarak <strong>internetsiz</strong> ve tam ekran uygulama gibi oynayabilirsin:
+      </p>
+      <ul class="guide-list left-list">
+        <li><strong>Android (Chrome / Edge):</strong> Tarayıcı menüsünden <em>"Uygulamayı yükle"</em> veya <em>"Ana ekrana ekle"</em> seçeneğine dokun.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Alttaki <em>Paylaş (kare + yukarı ok)</em> simgesine basıp <em>"Ana Ekrana Ekle"</em> seç.</li>
+        <li><strong>Bilgisayar (Chrome / Edge):</strong> Adres çubuğunun sağındaki yükleme simgesine tıkla.</li>
+      </ul>
+      <button id="btn-close-install" class="btn-primary" type="button">Tamam</button>
+    </div>
+  </div>
+
+  <!-- Çevrimdışı Paketlenmiş Kütüphaneler ve Modüller (Tüm yollar göreli ./ olarak yazılmıştır) -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./js/mathfmt.js"></script>
+  <script src="./js/visuals.js"></script>
+  <script src="./js/data/grade5.js"></script>
+  <script src="./js/data/grade6.js"></script>
+  <script src="./js/data/grade7.js"></script>
+  <script src="./js/data/grade8.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/game3d.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
