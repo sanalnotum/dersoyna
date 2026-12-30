@@ -1,7 +1,7 @@
 /**
  * Kar Zirvesi Matematik 3D — Çevrimdışı (Offline-First) Service Worker (v2)
  */
-const CACHE_NAME = 'kar-zirvesi-3d-v2.0.0';
+const CACHE_NAME = 'kar-zirvesi-3d-v2.1.0';
 
 const PRECACHE_ASSETS = [
   './',

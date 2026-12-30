@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0284c7">
   <meta name="description" content="5, 6, 7. Sınıf Türkiye Yüzyılı Maarif Modeli ve 8. Sınıf Mevcut Müfredat 1. Dönem 2. Ortak Yazılı için 3D Kış Aksiyon Matematik Oyunu ve Görselli Çalışma Uygulaması. Hazırlayan: Yıldıray Hoca.">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,74 +52,82 @@
     <!-- 1. EKRAN: ANA SAYFA & SINIF SEÇİMİ -->
     <section id="view-home" class="view active" aria-labelledby="home-heading">
       <div class="hero-card">
-        <div class="hero-top">
+        <!-- Canlı Kış Yarışması Banner Alanı -->
+        <div class="hero-banner">
           <img src="./icons/icon-512.png" alt="Kar Zirvesi 3D Amblemi" class="hero-emblem">
           <div class="hero-copy">
+            <span class="hero-eyebrow">❄️ 2026–2027 · 1. DÖNEM 2. ORTAK YAZILI</span>
             <h1 id="home-heading">Kar Zirvesi Matematik 3D</h1>
             <p class="hero-lead">
-              2026–2027 <strong>1. Dönem 2. Ortak Yazılı</strong> için özel tasarlandı!
-              5, 6 ve 7. sınıflar <strong>Türkiye Yüzyılı Maarif Modeli</strong>, 8. sınıflar
-              <strong>Mevcut Müfredat (LGS)</strong> konularıyla hem şekilli ders notlarını çalış hem 3D kış yarışında zirveye çık.
+              <strong>5–6–7. Sınıf Maarif Modeli</strong> &amp; <strong>8. Sınıf LGS</strong> konularıyla hem şekilli çalış hem 3D kış yarışında zirveye çık!
             </p>
             <div class="hero-meta-row">
-              <span class="meta-chip">⛷️ 4 Farklı 3D Kış Senaryosu</span>
-              <span class="meta-chip">📐 Şekilli Ders Notları &amp; 60 Çözümlü Örnek</span>
-              <span class="meta-chip">📱 Dikey &amp; Yatay · İnternetsiz (PWA)</span>
+              <span class="meta-chip">⛷️ 4 Kış Oyunu</span>
+              <span class="meta-chip">📐 60 Çözümlü Örnek</span>
+              <span class="meta-chip">📴 İnternetsiz</span>
             </div>
           </div>
         </div>
 
+        <!-- Sınıf Seçimi (Mobilde İlk Ekranda Hemen Görünür 2x2 Renkli 3D Butonlar!) -->
         <div class="section-heading-row">
-          <h2>1. Adım: Sınıfını Seç</h2>
+          <h2>🎯 Sınıfını Seç ve Başla</h2>
           <span id="home-stats-summary" class="stats-mini"></span>
         </div>
         <div id="grade-grid" class="grade-grid"></div>
+
+        <!-- Mobilde Tek Dokunuşluk Hızlı Erişim Butonları -->
+        <div class="home-quick-bar">
+          <button id="btn-full-guide-inline" class="quick-btn quick-guide" type="button">
+            <span>📖</span><span>Kullanım Kılavuzu</span>
+          </button>
+          <button id="btn-home-install" class="quick-btn quick-install" type="button">
+            <span>📲</span><span>Telefona Kur (İnternetsiz)</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Ana Sayfada Her Zaman Görünür Kullanım Kılavuzu Özeti & Hazırlayan Bilgisi -->
+      <!-- Kompakt ve Çekici Kullanım Kılavuzu Özeti & Hazırlayan Kartı -->
       <article class="guide-inline-card" aria-label="Kullanım Kılavuzu ve Hazırlayan Bilgisi">
         <div class="guide-inline-head">
-          <div>
-            <h2>📖 Kullanım Kılavuzu</h2>
-            <p class="guide-sub">Uygulamayı PC, tablet ve telefonda en verimli şekilde kullanmak için 4 adım</p>
-          </div>
-          <button id="btn-full-guide-inline" class="btn-secondary-sm" type="button">Detaylı Kılavuzu Aç</button>
+          <h2>📖 Hızlı Kullanım Kılavuzu</h2>
+          <span class="guide-pill-tag">4 Kolay Adım</span>
         </div>
 
         <div class="guide-steps-grid">
           <div class="guide-step">
             <span class="step-num">1</span>
             <div>
-              <strong>Sınıf ve Konu Seç</strong>
-              <p>Sınıfını seç, yazılıda çıkacak konulardan çalışmak istediklerini işaretle.</p>
+              <strong>Sınıf &amp; Konu Seç</strong>
+              <p>Yazılıda çıkacak konuları işaretle.</p>
             </div>
           </div>
           <div class="guide-step">
             <span class="step-num">2</span>
             <div>
-              <strong>Şekilli Çalışma Ekranı</strong>
-              <p>MEB kazanımlarını, formülleri, tuzak uyarılarını, yakınlaştırılabilir SVG şekilleri ve 3’er çözümlü örneği incele.</p>
+              <strong>Şekilli Ders Notları</strong>
+              <p>Formül, SVG şekil ve çözümlü örnek çalış.</p>
             </div>
           </div>
           <div class="guide-step">
             <span class="step-num">3</span>
             <div>
-              <strong>3D Kış Oyununa Gir</strong>
-              <p>Kayak, Kızak, Kartopu Savaşı veya Dağ Tırmanışı ile kış tarzını seç! Altın Soru Kapılarında soruları çözerek Turbo Hız ve Buz Kalkanı kazan.</p>
+              <strong>3D Kış Yarışı</strong>
+              <p>Altın soru kapılarında çözerek hızlan!</p>
             </div>
           </div>
           <div class="guide-step">
             <span class="step-num">4</span>
             <div>
-              <strong>Dikey/Yatay &amp; İnternetsiz Oyna</strong>
-              <p>Mobil tarayıcıda <em>Ana Ekrana Ekle</em> diyerek uygulama gibi kur; dikey veya yatay ekranda internetsiz çalış!</p>
+              <strong>İnternetsiz Kullan</strong>
+              <p><em>Ana Ekrana Ekle</em> ile uygulama gibi kur.</p>
             </div>
           </div>
         </div>
 
         <div class="author-banner">
           <div class="author-badge">🏅 Hazırlayan: <strong>Yıldıray Hoca</strong></div>
-          <span class="author-note">Tüm ortaokul öğrencilerimize 1. Dönem 2. Ortak Yazılı sınavında başarılar dilerim!</span>
+          <span class="author-note">1. Dönem 2. Ortak Yazılıda tüm öğrencilerimize başarılar!</span>
         </div>
       </article>
     </section>

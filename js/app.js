@@ -102,23 +102,33 @@
     const grid = $('grade-grid');
     grid.innerHTML = '';
 
+    const GRADE_THEMES = {
+      5: { grad: 'linear-gradient(145deg, #0ea5e9 0%, #0369a1 100%)', edge: '#075985', short: 'Maarif Modeli' },
+      6: { grad: 'linear-gradient(145deg, #10b981 0%, #047857 100%)', edge: '#065f46', short: 'Maarif Modeli' },
+      7: { grad: 'linear-gradient(145deg, #f59e0b 0%, #c2410c 100%)', edge: '#9a3412', short: 'Maarif Modeli' },
+      8: { grad: 'linear-gradient(145deg, #f43f5e 0%, #be123c 100%)', edge: '#881337', short: 'LGS Müfredatı' }
+    };
+
     [5, 6, 7, 8].forEach((g) => {
       const data = KZ.Curriculum[g];
+      const theme = GRADE_THEMES[g];
       const qCount = data.topics.reduce((acc, t) => acc + t.questions.length, 0);
-      const exCount = data.topics.reduce((acc, t) => acc + t.workedExamples.length, 0);
       const best = state.progress.gradeBest[g] || 0;
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'grade-card';
       btn.id = `btn-grade-${g}`;
-      btn.style.setProperty('--card-accent', data.accent);
+      btn.style.setProperty('--card-grad', theme.grad);
+      btn.style.setProperty('--card-edge', theme.edge);
       btn.innerHTML = `
-        <span class="grade-num-badge">${g}.</span>
-        <h3>${data.title}</h3>
-        <span class="grade-model">${data.modelBadge}</span>
-        <span class="grade-meta">${data.topics.length} Konu · ${exCount} Örnek · ${qCount} Soru</span>
-        <span class="grade-progress">${best > 0 ? `🏆 En Yüksek: ${best} puan` : '✨ 1. Dönem 2. Yazılı'}</span>
+        <div class="grade-card-top">
+          <span class="grade-num-badge">${g}. Sınıf</span>
+          <span class="grade-go-arrow">▶</span>
+        </div>
+        <span class="grade-model">${theme.short}</span>
+        <span class="grade-meta">${data.topics.length} Konu · ${qCount} Soru</span>
+        <span class="grade-progress">${best > 0 ? `🏆 Rekor: ${best}` : '✨ 2. Yazılı Hazırlık'}</span>
       `;
       btn.addEventListener('click', () => {
         KZ.Audio.unlock();
@@ -685,7 +695,7 @@
       state.deferredInstallPrompt = e;
     });
 
-    $('btn-install-pwa').addEventListener('click', async () => {
+    const handleInstallClick = async () => {
       KZ.Audio.sfx.click();
       if (state.deferredInstallPrompt) {
         state.deferredInstallPrompt.prompt();
@@ -695,7 +705,10 @@
       } else {
         $('install-modal').classList.remove('hidden');
       }
-    });
+    };
+
+    $('btn-install-pwa').addEventListener('click', handleInstallClick);
+    if ($('btn-home-install')) $('btn-home-install').addEventListener('click', handleInstallClick);
 
     $('btn-close-install').addEventListener('click', () => $('install-modal').classList.add('hidden'));
   }
